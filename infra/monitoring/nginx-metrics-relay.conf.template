@@ -1,0 +1,51 @@
+# IRA — Private Internal Metrics Relay (Phase H-07)
+#
+# PURPOSE:
+#   Standard Prometheus cannot natively inject arbitrary custom headers such as
+#   `X-Internal-Metrics-Key` without storing credentials inside prometheus.yml.
+#   Run this lightweight Nginx sidecar strictly inside the PRIVATE VPC/monitoring
+#   network (never expose port 9100 publicly!) with `INTERNAL_METRICS_KEY` injected
+#   from KMS / Secrets Manager via envsubst template rendering at startup.
+#
+# Container image: pinned `nginx:1.27-alpine` (never `nginx:latest` or `alpine:latest`).
+# Expected env var: INTERNAL_METRICS_KEY (>= 16 chars CSPRNG)
+
+server {
+    listen 9100;
+    server_name _;
+
+    # Strict private-subnet allowlist (adjust CIDRs to match staging VPC)
+    allow 10.0.0.0/8;
+    allow 172.16.0.0/12;
+    allow 192.168.0.0/16;
+    allow 127.0.0.1/32;
+    deny all;
+
+    access_log off;
+
+    location = /healthz {
+        return 200 "ok\n";
+    }
+
+    location = /metrics/node-a {
+        proxy_pass http://ira-backend-a:5000/api/internal/metrics/prom;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Internal-Metrics-Key "${INTERNAL_METRICS_KEY}";
+        proxy_read_timeout 5s;
+        add_header Cache-Control "no-store" always;
+    }
+
+    location = /metrics/node-b {
+        proxy_pass http://ira-backend-b:5000/api/internal/metrics/prom;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Internal-Metrics-Key "${INTERNAL_METRICS_KEY}";
+        proxy_read_timeout 5s;
+        add_header Cache-Control "no-store" always;
+    }
+
+    location / {
+        return 404;
+    }
+}

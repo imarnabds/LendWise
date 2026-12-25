@@ -1,0 +1,116 @@
+.layoutContainer {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: transparent;
+}
+
+.desktopSidebar {
+  display: block;
+}
+
+.mainContent {
+  flex: 1;
+  min-width: 0;
+  margin-left: 248px;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left var(--ira-t-base) var(--ira-ease);
+}
+
+.mainCollapsed {
+  margin-left: 76px;
+}
+
+.pageArea {
+  flex: 1;
+  padding: 1.75rem 2rem 2.5rem;
+  min-width: 0;
+}
+
+.contentInner {
+  max-width: 1380px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.drawerBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 11, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 80;
+  animation: iraFadeIn 160ms var(--ira-ease);
+}
+
+.bottomNav {
+  display: none;
+}
+
+@keyframes iraFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Tablet: collapsible drawer */
+@media (max-width: 1023px) {
+  .desktopSidebar {
+    display: none;
+  }
+  .mainContent,
+  .mainCollapsed {
+    margin-left: 0;
+  }
+  .pageArea {
+    padding: 1.25rem 1.25rem 2.25rem;
+  }
+}
+
+/* Mobile: bottom navigation bar */
+@media (max-width: 767px) {
+  .pageArea {
+    padding: 1rem 0.9rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .bottomNav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    min-height: 66px;
+    padding: 0.45rem 0.35rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(14, 17, 26, 0.88);
+    border-top: 1px solid var(--ira-glass-border-strong);
+    backdrop-filter: blur(var(--ira-blur-lg));
+    -webkit-backdrop-filter: blur(var(--ira-blur-lg));
+  }
+
+  [data-theme='light'] .bottomNav {
+    background: rgba(255, 255, 255, 0.94);
+  }
+
+  .bottomTab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.22rem;
+    min-height: 46px;
+    color: var(--ira-text-muted);
+    font-size: 0.68rem;
+    font-weight: 500;
+    border-radius: var(--ira-radius-sm);
+    transition: color var(--ira-t-fast) var(--ira-ease), background-color var(--ira-t-fast) var(--ira-ease);
+  }
+
+  .bottomTabActive {
+    color: var(--ira-mint);
+    background: var(--ira-mint-tint);
+    font-weight: 600;
+  }
+}

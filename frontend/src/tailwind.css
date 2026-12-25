@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .glow-neon {
+    box-shadow: 0 10px 28px rgba(47, 224, 176, 0.22);
+  }
+  .glow-neon-focus:focus-within {
+    box-shadow: 0 0 0 3px rgba(47, 224, 176, 0.2);
+  }
+  .glassmorphism {
+    background: var(--ira-glass-bg);
+    backdrop-filter: blur(var(--ira-blur-md));
+    -webkit-backdrop-filter: blur(var(--ira-blur-md));
+    border: 1px solid var(--ira-glass-border);
+  }
+}

@@ -1,0 +1,619 @@
+/* ═══════════════════════════════════════════════════════════════
+   IRA — Add Borrower & Loan Origination Studio Styles
+   Dark Glassmorphism & Mint/Teal Design System
+   ═══════════════════════════════════════════════════════════════ */
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0.5rem 0 2.5rem;
+}
+
+/* ── Hero Header ────────────────────────────────────────────── */
+.heroHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.75rem;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.heroContent {
+    flex: 1;
+    min-width: 260px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.8rem;
+    background: var(--ira-mint-tint);
+    border: 1px solid var(--ira-glass-border-mint);
+    border-radius: var(--ira-radius-full);
+    color: var(--ira-mint);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+}
+
+.heroTitle {
+    font-family: var(--font-family-heading);
+    font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+    font-weight: 700;
+    color: var(--ira-text-primary);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    margin: 0 0 0.4rem;
+}
+
+.heroSubtitle {
+    color: var(--ira-text-secondary);
+    font-size: 0.92rem;
+    max-width: 640px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.heroActions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* ── Main Layout Grid ───────────────────────────────────────── */
+.layoutGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+@media (min-width: 1024px) {
+    .layoutGrid {
+        grid-template-columns: 1.55fr 1fr;
+        gap: 1.75rem;
+    }
+}
+
+/* ── Form Section Cards ─────────────────────────────────────── */
+.formColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--ira-glass-bg);
+    backdrop-filter: blur(var(--ira-blur-md));
+    -webkit-backdrop-filter: blur(var(--ira-blur-md));
+    border: 1px solid var(--ira-glass-border);
+    border-radius: var(--ira-radius-lg);
+    padding: 1.65rem;
+    box-shadow: var(--ira-shadow-sm);
+    transition: border-color var(--ira-t-base) var(--ira-ease), box-shadow var(--ira-t-base) var(--ira-ease);
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    border-color: var(--ira-glass-border-mint);
+    box-shadow: var(--ira-shadow-md);
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.35rem;
+    padding-bottom: 0.95rem;
+    border-bottom: 1px solid var(--ira-glass-border);
+}
+
+.cardIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--ira-mint-tint);
+    border: 1px solid var(--ira-glass-border-mint);
+    color: var(--ira-mint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cardTitle {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ira-text-primary);
+    margin: 0;
+}
+
+.cardSubtitle {
+    font-size: 0.8rem;
+    color: var(--ira-text-muted);
+    margin-top: 0.15rem;
+}
+
+/* ── Form Field Row & Groups ────────────────────────────────── */
+.fieldRow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+    margin-bottom: 1.15rem;
+}
+
+@media (min-width: 640px) {
+    .fieldRow2 {
+        grid-template-columns: 1fr 1fr;
+    }
+    .fieldRow3 {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+.fieldGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-bottom: 1.15rem;
+}
+
+.fieldGroup:last-child {
+    margin-bottom: 0;
+}
+
+.label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: var(--ira-text-secondary);
+}
+
+.requiredStar {
+    color: var(--ira-coral);
+    margin-left: 0.25rem;
+}
+
+.inputWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.inputIcon {
+    position: absolute;
+    left: 0.95rem;
+    color: var(--ira-text-muted);
+    pointer-events: none;
+    transition: color var(--ira-t-fast) var(--ira-ease);
+}
+
+.input {
+    width: 100%;
+    height: 46px;
+    padding: 0 1rem 0 2.75rem;
+    background: var(--ira-bg-elevated);
+    border: 1px solid var(--ira-glass-border-strong);
+    border-radius: var(--ira-radius-sm);
+    color: var(--ira-text-primary);
+    font-size: 0.94rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color var(--ira-t-fast) var(--ira-ease), box-shadow var(--ira-t-fast) var(--ira-ease), background var(--ira-t-fast) var(--ira-ease);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+    color: var(--ira-text-disabled);
+}
+
+.inputNoIcon {
+    padding-left: 1rem;
+}
+
+.input:focus {
+    border-color: var(--ira-mint);
+    background: var(--ira-bg-surface);
+    box-shadow: 0 0 0 3px var(--ira-mint-tint);
+}
+
+.inputWrapper:focus-within .inputIcon {
+    color: var(--ira-mint);
+}
+
+.textarea {
+    width: 100%;
+    min-height: 84px;
+    padding: 0.75rem 1rem;
+    background: var(--ira-bg-elevated);
+    border: 1px solid var(--ira-glass-border-strong);
+    border-radius: var(--ira-radius-sm);
+    color: var(--ira-text-primary);
+    font-size: 0.92rem;
+    font-family: inherit;
+    outline: none;
+    resize: vertical;
+    transition: border-color var(--ira-t-fast) var(--ira-ease), box-shadow var(--ira-t-fast) var(--ira-ease);
+}
+
+.textarea:focus {
+    border-color: var(--ira-mint);
+    background: var(--ira-bg-surface);
+    box-shadow: 0 0 0 3px var(--ira-mint-tint);
+}
+
+/* ── Chip Presets ───────────────────────────────────────────── */
+.chipsContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.45rem;
+}
+
+.chipBtn {
+    background: var(--ira-overlay-subtle);
+    border: 1px solid var(--ira-glass-border);
+    border-radius: 8px;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--ira-text-secondary);
+    cursor: pointer;
+    transition: all var(--ira-t-fast) var(--ira-ease);
+}
+
+.chipBtn:hover {
+    background: var(--ira-mint-tint);
+    border-color: var(--ira-glass-border-mint);
+    color: var(--ira-mint);
+}
+
+.chipActive {
+    background: var(--ira-mint-tint-strong);
+    border-color: var(--ira-mint);
+    color: var(--ira-mint-bright);
+    font-weight: 600;
+}
+
+/* ── Quick Existing Borrower Select ─────────────────────────── */
+.borrowerSelectBanner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background: var(--ira-mint-tint);
+    border: 1px dashed var(--ira-glass-border-mint);
+    border-radius: var(--ira-radius-sm);
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--ira-text-primary);
+}
+
+.selectInput {
+    padding: 0.45rem 0.75rem;
+    background: var(--ira-bg-elevated);
+    border: 1px solid var(--ira-glass-border-strong);
+    border-radius: 8px;
+    color: var(--ira-text-primary);
+    font-size: 0.84rem;
+    outline: none;
+    cursor: pointer;
+}
+
+.selectInput:focus {
+    border-color: var(--ira-mint);
+}
+
+.selectInput option {
+    background: var(--ira-bg-elevated);
+    color: var(--ira-text-primary);
+}
+
+/* ── Sticky Live Amortization Calculator Card ───────────────── */
+.stickyColumn {
+    position: sticky;
+    top: 5.25rem;
+}
+
+@media (max-width: 1023px) {
+    .stickyColumn {
+        position: static;
+    }
+}
+
+.previewCard {
+    background: linear-gradient(155deg, rgba(47, 224, 176, 0.1) 0%, rgba(23, 27, 39, 0.86) 45%, rgba(243, 154, 125, 0.05) 100%);
+    backdrop-filter: blur(var(--ira-blur-lg));
+    -webkit-backdrop-filter: blur(var(--ira-blur-lg));
+    border: 1px solid var(--ira-glass-border-mint);
+    border-radius: var(--ira-radius-xl);
+    padding: 1.65rem;
+    box-shadow: var(--ira-shadow-lg), var(--ira-shadow-mint);
+    position: relative;
+    overflow: hidden;
+}
+
+.previewCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--ira-mint), var(--ira-teal), var(--ira-coral));
+}
+
+.previewTitleRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.previewTitle {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--ira-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.liveTag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.55rem;
+    background: var(--ira-mint-tint);
+    border: 1px solid var(--ira-glass-border-mint);
+    border-radius: var(--ira-radius-full);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--ira-mint);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.liveDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ira-mint);
+}
+
+/* ── EMI Big Highlight Box ──────────────────────────────────── */
+.emiHeroBox {
+    background: linear-gradient(135deg, rgba(47, 224, 176, 0.12) 0%, rgba(18, 191, 160, 0.04) 100%);
+    border: 1px solid var(--ira-glass-border-mint);
+    border-radius: var(--ira-radius-md);
+    padding: 1.25rem;
+    text-align: center;
+    margin-bottom: 1.35rem;
+}
+
+.emiHeroLabel {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--ira-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.35rem;
+}
+
+.emiHeroAmount {
+    font-family: var(--font-family-heading);
+    font-size: clamp(1.9rem, 3vw, 2.3rem);
+    font-weight: 700;
+    color: var(--ira-mint-bright);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.emiHeroSub {
+    font-size: 0.78rem;
+    color: var(--ira-text-muted);
+    margin-top: 0.35rem;
+}
+
+/* ── Metric 2x2 Grid ────────────────────────────────────────── */
+.metricsGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.35rem;
+}
+
+.metricTile {
+    background: var(--ira-overlay-subtle);
+    border: 1px solid var(--ira-glass-border);
+    border-radius: var(--ira-radius-sm);
+    padding: 0.85rem 0.95rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.metricTileLabel {
+    font-size: 0.73rem;
+    color: var(--ira-text-muted);
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.metricTileValue {
+    font-family: var(--font-family-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ira-text-primary);
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Proportion Visualizer ──────────────────────────────────── */
+.proportionContainer {
+    margin-bottom: 1.35rem;
+}
+
+.proportionHeader {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--ira-text-secondary);
+    margin-bottom: 0.45rem;
+}
+
+.proportionBar {
+    height: 10px;
+    border-radius: var(--ira-radius-full);
+    overflow: hidden;
+    background: var(--ira-bg-surface);
+    display: flex;
+}
+
+.principalSegment {
+    background: linear-gradient(90deg, var(--ira-teal), var(--ira-mint));
+    height: 100%;
+    transition: width var(--ira-t-slow) var(--ira-ease);
+}
+
+.interestSegment {
+    background: linear-gradient(90deg, var(--ira-coral), var(--ira-peach));
+    height: 100%;
+    transition: width var(--ira-t-slow) var(--ira-ease);
+}
+
+.proportionLegend {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.legendItem {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--ira-text-secondary);
+}
+
+.legendDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/* ── Key Dates Timeline ─────────────────────────────────────── */
+.timelineBox {
+    background: var(--ira-overlay-subtle);
+    border: 1px solid var(--ira-glass-border);
+    border-radius: var(--ira-radius-sm);
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.35rem;
+    font-size: 0.82rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.timelineRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--ira-text-muted);
+}
+
+.timelineVal {
+    color: var(--ira-text-primary);
+    font-weight: 600;
+}
+
+/* ── Auto-Registration Checkbox ─────────────────────────────── */
+.autoRegisterBox {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.85rem;
+    background: var(--ira-mint-tint);
+    border: 1px solid var(--ira-glass-border-mint);
+    border-radius: var(--ira-radius-sm);
+    margin-bottom: 1.35rem;
+    font-size: 0.8rem;
+    color: var(--ira-text-primary);
+    line-height: 1.45;
+    cursor: pointer;
+}
+
+.checkboxInput {
+    accent-color: var(--ira-mint);
+    width: 16px;
+    height: 16px;
+    margin-top: 0.15rem;
+    cursor: pointer;
+}
+
+/* ── Action Buttons ─────────────────────────────────────────── */
+.submitBtn {
+    width: 100%;
+    min-height: 48px;
+    background: linear-gradient(135deg, var(--ira-mint-bright) 0%, var(--ira-mint) 55%, var(--ira-teal) 100%);
+    color: #06211B;
+    border: none;
+    border-radius: var(--ira-radius-sm);
+    font-size: 0.96rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    box-shadow: var(--ira-shadow-mint);
+    transition: transform var(--ira-t-fast) var(--ira-ease), filter var(--ira-t-fast) var(--ira-ease), box-shadow var(--ira-t-fast) var(--ira-ease);
+}
+
+.submitBtn:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+.submitBtn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.submitBtn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.resetBtn {
+    width: 100%;
+    margin-top: 0.65rem;
+    background: transparent;
+    border: 1px solid var(--ira-glass-border-strong);
+    color: var(--ira-text-secondary);
+    border-radius: var(--ira-radius-sm);
+    min-height: 42px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color var(--ira-t-fast) var(--ira-ease), color var(--ira-t-fast) var(--ira-ease), background var(--ira-t-fast) var(--ira-ease);
+}
+
+.resetBtn:hover {
+    color: var(--ira-text-primary);
+    border-color: var(--ira-glass-border-mint);
+    background: var(--ira-overlay-subtle);
+}

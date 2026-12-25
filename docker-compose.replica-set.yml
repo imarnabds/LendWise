@@ -1,0 +1,61 @@
+# Isolated Development / Staging Single-Node MongoDB Replica Set for IRA
+#
+# SAFETY & ISOLATION:
+#  - Separate Compose project name (`ira-rs-dev`) — never overlaps `docker-compose.yml`.
+#  - Dedicated loopback-only host port `127.0.0.1:27020` (does NOT conflict with local 27017).
+#  - Dedicated named volumes (`ira-rs-mongo-data`, `ira-rs-mongo-config`).
+#  - Disposable database recommended: `ira_rs_dev`
+#  - Host URI:      mongodb://127.0.0.1:27020/ira_rs_dev?replicaSet=ira-rs0&directConnection=true
+#  - Container URI: mongodb://mongo-rs:27017/ira_rs_dev?replicaSet=ira-rs0
+#
+# NOTE: A single-node replica set enables multi-document ACID transactions for dev/staging.
+#       It does NOT provide high availability or multi-node failover.
+#       For production HA, use a 3-member replica set or managed MongoDB Atlas.
+#
+# Usage:
+#   docker compose -f docker-compose.replica-set.yml up -d
+#   docker compose -f docker-compose.replica-set.yml ps
+#   docker compose -f docker-compose.replica-set.yml down        # preserves dedicated volume
+#   docker compose -f docker-compose.replica-set.yml down -v     # removes ONLY ira-rs-dev volumes
+
+name: ira-rs-dev
+
+services:
+  mongo-rs:
+    image: mongo:8.0
+    container_name: ira-rs-dev-mongo
+    restart: unless-stopped
+    command: ["mongod", "--replSet", "ira-rs0", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "127.0.0.1:27020:27017"
+    volumes:
+      - ira-rs-mongo-data:/data/db
+      - ira-rs-mongo-config:/data/configdb
+    networks:
+      - ira-rs-network
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mongosh",
+          "--quiet",
+          "--eval",
+          "const h = db.adminCommand({ hello: 1 }); if (h.setName === 'ira-rs0' && h.isWritablePrimary) { quit(0); } try { rs.initiate({ _id: 'ira-rs0', members: [{ _id: 0, host: 'mongo-rs:27017' }] }); } catch (e) { if (!/already initialized/i.test(e.message)) { quit(1); } } const h2 = db.adminCommand({ hello: 1 }); quit(h2.setName === 'ira-rs0' && h2.isWritablePrimary ? 0 : 1);"
+        ]
+      interval: 5s
+      timeout: 10s
+      start_period: 10s
+      retries: 15
+
+volumes:
+  ira-rs-mongo-data:
+    name: ira-rs-mongo-data
+    driver: local
+  ira-rs-mongo-config:
+    name: ira-rs-mongo-config
+    driver: local
+
+networks:
+  ira-rs-network:
+    name: ira-rs-network
+    driver: bridge

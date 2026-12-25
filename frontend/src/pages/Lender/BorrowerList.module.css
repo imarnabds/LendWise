@@ -1,0 +1,356 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.15rem 1.4rem;
+  border-bottom: 1px solid var(--ira-glass-border);
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.toolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  background: var(--ira-bg-elevated);
+  border: 1px solid var(--ira-glass-border-strong);
+  border-radius: var(--ira-radius-sm);
+  padding: 0 0.9rem;
+  min-height: 42px;
+  flex: 1;
+  min-width: 220px;
+  max-width: 380px;
+  transition: border-color var(--ira-t-fast) var(--ira-ease), box-shadow var(--ira-t-fast) var(--ira-ease);
+}
+
+.searchBox:focus-within {
+  border-color: var(--ira-mint);
+  box-shadow: 0 0 0 3px rgba(47, 224, 176, 0.14);
+}
+
+.searchIcon {
+  color: var(--ira-text-muted);
+  margin-right: 0.6rem;
+  flex-shrink: 0;
+}
+
+.searchInput {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 0.9rem;
+  color: var(--ira-text-primary);
+}
+
+.searchInput::placeholder {
+  color: var(--ira-text-muted);
+}
+
+.filterBox {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ira-bg-elevated);
+  border: 1px solid var(--ira-glass-border-strong);
+  border-radius: var(--ira-radius-sm);
+  padding: 0 0.75rem;
+  min-height: 40px;
+}
+
+.filterIcon {
+  color: var(--ira-text-muted);
+  margin-right: 0.45rem;
+}
+
+.filterSelect {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ira-text-primary);
+  cursor: pointer;
+  padding-right: 0.4rem;
+}
+
+.filterSelect option {
+  color: var(--ira-text-primary);
+  background: var(--ira-bg-elevated);
+}
+
+.tableContainer {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th {
+  padding: 0.9rem 1.25rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ira-text-muted);
+  background: var(--ira-glass-bg-subtle);
+  border-bottom: 1px solid var(--ira-glass-border);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.95rem 1.25rem;
+  border-bottom: 1px solid var(--ira-glass-border);
+  font-size: 0.9rem;
+  color: var(--ira-text-secondary);
+  vertical-align: middle;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr {
+  transition: background-color var(--ira-t-fast) var(--ira-ease);
+}
+
+.table tbody tr:hover td {
+  background: var(--ira-glass-bg-subtle);
+}
+
+.nameCell {
+  font-weight: 600;
+  color: var(--ira-text-primary);
+}
+
+.subMeta {
+  font-size: 0.76rem;
+  color: var(--ira-text-muted);
+  margin-top: 0.15rem;
+}
+
+.balanceCell {
+  font-weight: 600;
+  color: var(--ira-mint);
+}
+
+.amountCell {
+  font-weight: 600;
+  color: var(--ira-text-primary);
+}
+
+.emiCell {
+  color: var(--ira-text-primary);
+  font-weight: 500;
+}
+
+.centerCell {
+  text-align: center;
+}
+
+.rightCell {
+  text-align: right;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--ira-radius-full);
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.statusActive {
+  background: var(--ira-success-bg);
+  color: var(--ira-success);
+}
+
+.statusOverdue {
+  background: var(--ira-overdue-bg);
+  color: var(--ira-overdue);
+}
+
+.statusClosed {
+  background: var(--ira-neutral-bg);
+  color: var(--ira-neutral);
+}
+
+.actionButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.iconBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--ira-radius-xs);
+  border: 1px solid var(--ira-glass-border);
+  background: var(--ira-glass-bg-subtle);
+  color: var(--ira-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--ira-t-fast) var(--ira-ease);
+}
+
+.iconBtn:hover:not(:disabled) {
+  color: var(--ira-mint);
+  border-color: var(--ira-glass-border-mint);
+  background: var(--ira-mint-tint);
+}
+
+.iconBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.deleteBtn:hover:not(:disabled) {
+  color: var(--ira-error);
+  border-color: rgba(242, 109, 109, 0.35);
+  background: var(--ira-error-bg);
+}
+
+.emptyState {
+  text-align: center;
+  padding: 2.5rem !important;
+  color: var(--ira-text-muted);
+}
+
+.paginationBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.4rem;
+  border-top: 1px solid var(--ira-glass-border);
+  flex-wrap: wrap;
+}
+
+.pageInfo {
+  font-size: 0.84rem;
+  color: var(--ira-text-muted);
+}
+
+/* Mobile Card Layout */
+.mobileCards {
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.mobileCard {
+  background: var(--ira-bg-elevated);
+  border: 1px solid var(--ira-glass-border);
+  border-radius: var(--ira-radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.mobileCardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.mobileCardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  color: var(--ira-text-primary);
+}
+
+.mcLabel {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ira-text-muted);
+  margin-bottom: 0.1rem;
+}
+
+.mobileCardActions {
+  display: flex;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--ira-glass-border);
+}
+
+@media (max-width: 767px) {
+  .tableContainer {
+    display: none;
+  }
+  .mobileCards {
+    display: flex;
+  }
+  .header {
+    padding: 1rem;
+  }
+  .searchBox {
+    max-width: none;
+    width: 100%;
+  }
+}
+
+/* Modal Content */
+.modalContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.modalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--ira-glass-border);
+  font-size: 0.9rem;
+}
+
+.modalRow strong {
+  color: var(--ira-text-muted);
+  font-weight: 500;
+}
+
+.modalRow span {
+  color: var(--ira-text-primary);
+  font-weight: 600;
+}
+
+.quickStatusRow {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding-top: 0.4rem;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+}

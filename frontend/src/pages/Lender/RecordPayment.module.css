@@ -1,0 +1,175 @@
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.25rem;
+  width: 36px;
+  height: 36px;
+  background: var(--ira-glass-bg-subtle);
+  border: 1px solid var(--ira-glass-border);
+  color: var(--ira-text-muted);
+  cursor: pointer;
+  border-radius: var(--ira-radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--ira-t-fast) var(--ira-ease);
+  z-index: 10;
+}
+
+.closeBtn:hover {
+  background: var(--ira-error-bg);
+  color: var(--ira-error);
+  border-color: rgba(242, 109, 109, 0.35);
+}
+
+.formContainer {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ira-text-secondary);
+}
+
+.select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.68rem 0.95rem;
+  font-size: 0.92rem;
+  border-radius: var(--ira-radius-sm);
+  border: 1px solid var(--ira-glass-border-strong);
+  background: var(--ira-bg-elevated);
+  color: var(--ira-text-primary);
+  outline: none;
+  cursor: pointer;
+}
+
+.select:focus {
+  border-color: var(--ira-mint);
+  box-shadow: 0 0 0 3px rgba(47, 224, 176, 0.16);
+}
+
+.select option {
+  background: var(--ira-bg-elevated);
+  color: var(--ira-text-primary);
+}
+
+.principalToggleRow {
+  margin: 0.1rem 0;
+}
+
+.principalToggleBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--ira-radius-sm);
+  border: 1px dashed var(--ira-glass-border-mint);
+  background: var(--ira-mint-tint);
+  color: var(--ira-mint);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background-color var(--ira-t-fast) var(--ira-ease);
+}
+
+.principalToggleBtn:hover {
+  background: var(--ira-mint-tint-strong);
+}
+
+.principalToggleIcon {
+  font-size: 0.72rem;
+}
+
+.principalBox {
+  padding: 1rem;
+  border-radius: var(--ira-radius-md);
+  background: var(--ira-glass-bg-subtle);
+  border: 1px solid var(--ira-glass-border-mint);
+}
+
+.principalNote {
+  font-size: 0.78rem;
+  color: var(--ira-text-muted);
+  margin-top: 0.55rem;
+  line-height: 1.45;
+}
+
+.summaryBox {
+  background: linear-gradient(145deg, rgba(47, 224, 176, 0.08), rgba(23, 27, 39, 0.88));
+  border: 1px solid var(--ira-glass-border-mint);
+  border-radius: var(--ira-radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.summaryItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.summaryLabel {
+  color: var(--ira-text-secondary);
+}
+
+.summaryValue {
+  font-weight: 600;
+  color: var(--ira-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.deduction {
+  color: var(--ira-coral);
+}
+
+.summaryDivider {
+  height: 1px;
+  background: var(--ira-glass-border);
+  margin: 0.25rem 0;
+}
+
+.finalBalance {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ira-mint);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.5rem;
+}

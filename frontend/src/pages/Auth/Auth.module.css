@@ -1,0 +1,127 @@
+.formContainer {
+  /* Bind legacy local vars to canonical IRA design system tokens */
+  --glass-bg: var(--ira-glass-bg-elevated);
+  --glass-border: var(--ira-glass-border-strong);
+  --glass-text: var(--ira-text-primary);
+  --glass-muted: var(--ira-text-muted);
+  --glass-input: var(--ira-bg-elevated);
+  --glass-green: var(--ira-mint);
+
+  --color-text-main: var(--ira-text-primary);
+  --color-text-muted: var(--ira-text-muted);
+  --color-surface: var(--ira-bg-elevated);
+  --color-border: var(--ira-glass-border-strong);
+  --color-primary: var(--ira-mint);
+
+  width: 100%;
+  max-width: 480px;
+  background: var(--ira-glass-bg-elevated);
+  backdrop-filter: blur(var(--ira-blur-lg));
+  -webkit-backdrop-filter: blur(var(--ira-blur-lg));
+  border: 1px solid var(--ira-glass-border-strong);
+  border-radius: var(--ira-radius-xl);
+  padding: 2rem 1.75rem;
+  box-shadow: var(--ira-shadow-lg);
+  position: relative;
+  overflow: hidden;
+  color: var(--ira-text-primary);
+}
+
+.formContainer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ira-mint), var(--ira-teal), var(--ira-coral));
+  pointer-events: none;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--ira-text-primary);
+  margin: 0 0 0.35rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: var(--ira-text-muted);
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.submitBtn {
+  margin-top: 0.5rem;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ira-text-secondary);
+}
+
+.select {
+  width: 100%;
+  min-height: 44px;
+  background: var(--ira-bg-elevated);
+  border: 1px solid var(--ira-glass-border-strong);
+  border-radius: var(--ira-radius-sm);
+  padding: 0.6rem 0.85rem;
+  color: var(--ira-text-primary);
+  font-size: 0.9rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.select:focus {
+  border-color: var(--ira-mint);
+  box-shadow: 0 0 0 3px var(--ira-mint-tint);
+}
+
+.select option {
+  background: var(--ira-bg-elevated);
+  color: var(--ira-text-primary);
+}
+
+.footerText {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.84rem;
+  color: var(--ira-text-muted);
+}
+
+.link {
+  color: var(--ira-mint);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .formContainer {
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--ira-radius-lg);
+  }
+}

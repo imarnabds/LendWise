@@ -1,0 +1,326 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.welcomeBanner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.welcomeText {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-width: 600px;
+}
+
+.rolePill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: fit-content;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--ira-radius-full);
+    background: var(--ira-mint-tint);
+    border: 1px solid var(--ira-glass-border-mint);
+    color: var(--ira-mint);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.welcomeTitle {
+    font-family: var(--font-family-heading);
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-weight: 700;
+    color: var(--ira-text-primary);
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.welcomeSubtitle {
+    color: var(--ira-text-secondary);
+    font-size: 0.9rem;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.bannerActions {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+}
+
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.mainGrid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 1.25rem;
+}
+
+@media (max-width: 1024px) {
+    .mainGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.mainCard,
+.sidePanel {
+    display: flex;
+    flex-direction: column;
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--ira-glass-border);
+}
+
+.sectionTitle {
+    font-family: var(--font-family-heading);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ira-text-primary);
+    margin: 0;
+}
+
+.sectionSub {
+    font-size: 0.82rem;
+    color: var(--ira-text-muted);
+    margin: 0.2rem 0 0;
+}
+
+.loanDetailsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.35rem;
+}
+
+@media (max-width: 560px) {
+    .loanDetailsGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.detailItem {
+    background: var(--ira-overlay-subtle);
+    border: 1px solid var(--ira-glass-border);
+    border-radius: var(--ira-radius-sm);
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.detailLabel {
+    font-size: 0.78rem;
+    color: var(--ira-text-muted);
+}
+
+.detailValue {
+    font-weight: 700;
+    color: var(--ira-text-primary);
+    font-size: 1.1rem;
+}
+
+.progressSection {
+    padding: 1.1rem 1rem;
+    background: var(--ira-overlay-subtle);
+    border: 1px solid var(--ira-glass-border);
+    border-radius: var(--ira-radius-md);
+    margin-bottom: 1.35rem;
+}
+
+.progressHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.65rem;
+}
+
+.progressLabel {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ira-text-secondary);
+}
+
+.progressPct {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ira-mint);
+}
+
+.progressBar {
+    height: 10px;
+    background: var(--ira-bg-surface);
+    border-radius: var(--ira-radius-full);
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--ira-teal), var(--ira-mint-bright));
+    border-radius: var(--ira-radius-full);
+    transition: width var(--ira-t-slow) var(--ira-ease);
+}
+
+.progressMeta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.65rem;
+    font-size: 0.8rem;
+    color: var(--ira-text-muted);
+}
+
+.progressMeta strong {
+    color: var(--ira-text-primary);
+}
+
+.cardActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* Quick Access List */
+.quickList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.quickItem {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--ira-radius-md);
+    background: var(--ira-overlay-subtle);
+    border: 1px solid var(--ira-glass-border);
+    color: var(--ira-text-primary);
+    text-align: left;
+    cursor: pointer;
+    width: 100%;
+    transition: border-color var(--ira-t-fast) var(--ira-ease), background var(--ira-t-fast) var(--ira-ease), transform var(--ira-t-fast) var(--ira-ease);
+}
+
+.quickItem:hover {
+    border-color: var(--ira-glass-border-mint);
+    background: var(--ira-bg-hover);
+    transform: translateY(-1px);
+}
+
+.quickIcon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.quickText {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.quickText strong {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.quickText small {
+    font-size: 0.76rem;
+    color: var(--ira-text-muted);
+}
+
+.quickChevron {
+    color: var(--ira-text-muted);
+    flex-shrink: 0;
+}
+
+/* Upcoming Dues Cards */
+.duesList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.dueRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.dueLeft {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    min-width: 0;
+}
+
+.dueIcon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.dueRight {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.dueMetricLabel {
+    font-size: 0.72rem;
+    color: var(--ira-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 0.15rem;
+}
+
+.dueMetricVal {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ira-text-primary);
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+    .dueRight {
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--ira-glass-border);
+    }
+}

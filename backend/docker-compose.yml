@@ -1,0 +1,75 @@
+# Isolated Backend-Only Local Development Compose Configuration for IRA
+#
+# Alternative to root `docker-compose.yml` — uses NON-OVERLAPPING loopback host ports:
+#   API:     127.0.0.1:5001 (vs root 5000)
+#   MongoDB: 127.0.0.1:27018 (vs root 27017, replica-set 27020)
+#   Redis:   127.0.0.1:6380 (vs root 6379)
+#
+# Usage (from repository root):
+#   cp .env.compose.example .env.compose
+#   docker compose --env-file .env.compose -f backend/docker-compose.yml up -d
+#
+# NOTE: Standalone MongoDB fails closed for payment writes (REQUIRE_TRANSACTIONS=true).
+#       Use `docker-compose.replica-set.yml` for full ACID payment testing.
+
+name: ira-backend-dev
+
+services:
+  app:
+    build: .
+    container_name: ira-backend-dev-api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5001:5000"
+    environment:
+      - PORT=5000
+      - NODE_ENV=development
+      - MONGO_URI=mongodb://mongodb:27017/${MONGO_DB_NAME:-ira_dev}
+      - MONGO_DB_NAME=${MONGO_DB_NAME:-ira_dev}
+      - REQUIRE_TRANSACTIONS=${REQUIRE_TRANSACTIONS:-true}
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=${JWT_SECRET:?Set JWT_SECRET in .env.compose (min 32 CSPRNG chars)}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-7d}
+      - OTP_SECRET=${OTP_SECRET:?Set OTP_SECRET in .env.compose (min 24 CSPRNG chars)}
+      - FRONTEND_URL=${FRONTEND_URL:-http://127.0.0.1:5173}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://127.0.0.1:5173}
+      - FIREBASE_SERVICE_ACCOUNT_PATH=${FIREBASE_SERVICE_ACCOUNT_PATH:-}
+      - FIREBASE_SERVICE_ACCOUNT_JSON=${FIREBASE_SERVICE_ACCOUNT_JSON:-}
+    depends_on:
+      - mongodb
+      - redis
+    networks:
+      - ira-backend-dev-net
+
+  mongodb:
+    image: mongo:8.0
+    container_name: ira-backend-dev-mongo
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - ira-backend-dev-mongo-data:/data/db
+    networks:
+      - ira-backend-dev-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: ira-backend-dev-redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6380:6379"
+    volumes:
+      - ira-backend-dev-redis-data:/data
+    networks:
+      - ira-backend-dev-net
+
+volumes:
+  ira-backend-dev-mongo-data:
+    name: ira-backend-dev-mongo-data
+  ira-backend-dev-redis-data:
+    name: ira-backend-dev-redis-data
+
+networks:
+  ira-backend-dev-net:
+    name: ira-backend-dev-net
+    driver: bridge

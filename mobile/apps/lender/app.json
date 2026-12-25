@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "IRA Lender",
+    "slug": "lendwise-lender",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#090D0C"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.lendwise.lender"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#090D0C"
+      },
+      "package": "com.lendwise.lender",
+      "permissions": [
+        "INTERNET"
+      ]
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-font"
+    ],
+    "scheme": "lendwise-lender",
+    "extra": {
+      "eas": {
+        "projectId": "95f4ff4c-4b65-4a11-b9b4-3bb4ef7783c6"
+      }
+    },
+    "owner": "arnabdas05"
+  }
+}

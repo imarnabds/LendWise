@@ -1,0 +1,151 @@
+# IRA — Strict $0/Month Single-Node Free-Tier Stack
+#
+# ARCHITECTURE HONESTY NOTICE:
+#  - Designed for strict $0/month pilot hosting on a single free VM (e.g., Oracle Cloud Always Free
+#    ARM A1: 2 OCPUs / 12 GB RAM / 200 GB Block Volume) OR owner-controlled hardware.
+#  - NOT equivalent to multi-node M10+ / managed Redis HA! Single-node failure takes the pilot offline.
+#  - Two Redis processes on ONE VM provide EVICTION ISOLATION (`allkeys-lru` vs `noeviction`),
+#    NOT independent infrastructure high availability.
+#  - Database: uses MongoDB Atlas M0 Free (`MONGO_URI` from `.env.free`) — 512 MB cap, ACID tx supported.
+#  - Email: Brevo Free (300/day hard cap; never personal Gmail SMTP).
+#  - Auth: Firebase Spark (Google + email/password + IRA email OTP; NO paid SMS OTP!).
+#  - Zero hardcoded secrets — all credentials come from gitignored `.env.free`.
+
+name: ira-free-pilot
+
+services:
+  redis-cache:
+    image: redis:7-alpine
+    container_name: ira-free-redis-cache
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --requirepass
+      - ${FREE_REDIS_CACHE_PASSWORD:?FREE_REDIS_CACHE_PASSWORD required}
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - 128mb
+      - --maxmemory-policy
+      - allkeys-lru
+    networks:
+      - ira-free-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${FREE_REDIS_CACHE_PASSWORD}", "ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  redis-ratelimit:
+    image: redis:7-alpine
+    container_name: ira-free-redis-ratelimit
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --requirepass
+      - ${FREE_REDIS_RL_PASSWORD:?FREE_REDIS_RL_PASSWORD required}
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - 64mb
+      - --maxmemory-policy
+      - noeviction
+    networks:
+      - ira-free-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${FREE_REDIS_RL_PASSWORD}", "ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ira-free-backend
+    restart: unless-stopped
+    depends_on:
+      redis-cache:
+        condition: service_healthy
+      redis-ratelimit:
+        condition: service_healthy
+    environment:
+      PORT: "5000"
+      INSTANCE_ID: "ira-free-node-1"
+      NODE_ENV: "production"
+      UV_THREADPOOL_SIZE: "4"
+      MONGO_URI: ${MONGO_URI:?MONGO_URI required (Atlas M0 Free SRV URI)}
+      MONGO_MAX_POOL_SIZE: "20"
+      MONGO_MIN_POOL_SIZE: "2"
+      REQUIRE_TRANSACTIONS: "true"
+      REDIS_URL: redis://:${FREE_REDIS_CACHE_PASSWORD}@redis-cache:6379
+      RATELIMIT_REDIS_URL: redis://:${FREE_REDIS_RL_PASSWORD}@redis-ratelimit:6379
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET (min 32 CSPRNG chars) required}
+      OTP_SECRET: ${OTP_SECRET:?OTP_SECRET (min 16 CSPRNG chars) required}
+      INTERNAL_METRICS_KEY: ${INTERNAL_METRICS_KEY:?INTERNAL_METRICS_KEY (min 16 CSPRNG chars) required}
+      FRONTEND_URL: ${FRONTEND_URL:?FRONTEND_URL (pages.dev origin) required}
+      CORS_ORIGINS: ${CORS_ORIGINS:?CORS_ORIGINS required}
+      TRUST_PROXY_HOPS: "1"
+      FIREBASE_SERVICE_ACCOUNT_JSON: ${FIREBASE_SERVICE_ACCOUNT_JSON:-}
+      SMTP_HOST: ${SMTP_HOST:-smtp-relay.brevo.com}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:?SMTP_USER (Brevo Free login) required}
+      SMTP_PASS: ${SMTP_PASS:?SMTP_PASS (Brevo Free SMTP key) required}
+      SMTP_FROM: ${SMTP_FROM:?SMTP_FROM (verified sender) required}
+      BACKUP_STATUS_FILE: /var/lib/ira-backup/status.prom
+    volumes:
+      - ira-free-backup-status:/var/lib/ira-backup:ro
+    networks:
+      - ira-free-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:5000/api/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1));"]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
+
+  metrics-relay:
+    image: nginx:1.27-alpine
+    container_name: ira-free-metrics-relay
+    restart: unless-stopped
+    environment:
+      INTERNAL_METRICS_KEY: ${INTERNAL_METRICS_KEY}
+    volumes:
+      - ./infra/monitoring/nginx-metrics-relay.conf.template:/tmp/relay.tmpl:ro
+    command:
+      - sh
+      - -c
+      - "envsubst '$$INTERNAL_METRICS_KEY' < /tmp/relay.tmpl | sed 's/ira-backend-a:5000/backend:5000/g; s/ira-backend-b:5000/backend:5000/g' > /etc/nginx/conf.d/default.conf && exec nginx -g 'daemon off;'"
+    networks:
+      - ira-free-net
+
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    container_name: ira-free-prometheus
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=14d
+      - --storage.tsdb.retention.size=1GB
+    volumes:
+      - ./infra/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/monitoring/ira_alerts.yml:/etc/prometheus/ira_alerts.yml:ro
+      - ira-free-prom-data:/prometheus
+    networks:
+      - ira-free-net
+
+volumes:
+  ira-free-backup-status:
+    name: ira-free-backup-status
+  ira-free-prom-data:
+    name: ira-free-prom-data
+
+networks:
+  ira-free-net:
+    name: ira-free-net
+    driver: bridge

@@ -1,0 +1,46 @@
+{
+  "cli": {
+    "version": ">= 15.0.0"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "development"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "preview",
+        "EXPO_PUBLIC_API_URL": "https://REPLACE_WITH_IRA_PREVIEW_API/api",
+        "EXPO_PUBLIC_SOCKET_URL": "https://REPLACE_WITH_IRA_PREVIEW_API"
+      }
+    },
+    "staging": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "staging",
+        "EXPO_PUBLIC_API_URL": "https://REPLACE_WITH_IRA_STAGING_API/api",
+        "EXPO_PUBLIC_SOCKET_URL": "https://REPLACE_WITH_IRA_STAGING_API"
+      }
+    },
+    "production": {
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "production",
+        "EXPO_PUBLIC_API_URL": "https://REPLACE_WITH_IRA_PRODUCTION_API/api",
+        "EXPO_PUBLIC_SOCKET_URL": "https://REPLACE_WITH_IRA_PRODUCTION_API"
+      }
+    }
+  }
+}

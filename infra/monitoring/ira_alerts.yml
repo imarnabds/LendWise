@@ -1,0 +1,83 @@
+groups:
+  - name: ira_production_alerts
+    rules:
+      - alert: IRAMongoNoPrimary
+        expr: ira_mongo_connected == 0 or ira_mongo_is_primary == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "IRA backend lost writable MongoDB primary"
+          description: "Instance {{ $labels.instance }} reports disconnected MongoDB or no writable primary for >30s."
+
+      - alert: IRARedisUnavailable
+        expr: ira_redis_ready == 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "IRA cache/Socket.IO Redis unavailable"
+          description: "Instance {{ $labels.instance }} cannot reach Redis for >30s."
+
+      - alert: IRARateLimitDegraded
+        expr: ira_ratelimit_degraded == 1
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "IRA rate limiter degraded to local memory"
+          description: "Cross-instance lockout is unavailable on {{ $labels.instance }} until Redis recovers."
+
+      - alert: IRAPersistent5xxSpike
+        expr: rate(ira_http_errors_5xx_total[2m]) > 0.5
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "IRA persistent HTTP 5xx error spike"
+          description: "Instance {{ $labels.instance }} emitting >0.5 5xx/s over 2m."
+
+      - alert: IRAPaymentTransactionFailures
+        expr: increase(ira_transaction_failures_total[5m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "IRA MongoDB payment transaction aborts detected"
+          description: "Check concurrency conflicts or replica-set elections on {{ $labels.instance }}."
+
+      - alert: IRAHighEventLoopDelay
+        expr: ira_event_loop_delay_p95_ms > 50
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "IRA Node.js event-loop delay p95 > 50 ms"
+          description: "Instance {{ $labels.instance }} event-loop p95 is {{ $value }} ms."
+
+      - alert: IRABackupMissed
+        expr: (time() - ira_backup_last_success_timestamp_seconds{scope="offsite_verified"}) > 93600
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "IRA offsite-verified database backup missed (>26 hours)"
+          description: "No offsite-verified encrypted backup timestamp recorded in the last 26 hours."
+
+      - alert: IRABackupLocalOnlyBreakGlass
+        expr: ira_backup_last_success_timestamp_seconds{scope="local_only"} > 0
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: "IRA backup ran in local-only break-glass mode"
+          description: "BACKUP_ALLOW_LOCAL_ONLY=true was used instead of verified offsite transfer. Investigate and restore offsite backup immediately."
+
+      - alert: IRAMemoryHigh
+        expr: ira_memory_rss_mb > 1024
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "IRA backend RSS memory exceeds 1 GiB"
+          description: "Instance {{ $labels.instance }} RSS is {{ $value }} MiB."

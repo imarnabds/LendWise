@@ -1,0 +1,323 @@
+# IRA — Isolated Phase H-05 High Availability & DR Test Stack
+#
+# SAFETY & ISOLATION:
+#  - Separate Compose project name (`ira-ha-test`) — NEVER touches `docker-compose.yml`,
+#    `docker-compose.replica-set.yml`, `docker-compose.loadtest.yml`, or original `microlend` DB.
+#  - Loopback-only ports (127.0.0.1).
+#  - Dedicated disposable named volumes (`ira-ha-*`).
+#  - Disposable database: `ira_ha_test`.
+#  - All secrets below are strictly DISPOSABLE local test-only values — NEVER use in production!
+
+name: ira-ha-test
+
+services:
+  # ── MongoDB 8.0 3-Node Replica Set (keyfile authenticated) ───────────
+  ha-mongo-1:
+    image: mongo:8.0
+    container_name: ira-ha-mongo-1
+    command: ["sh", "-c", "cp /secrets/mongo.key /tmp/mongo.key && chmod 400 /tmp/mongo.key && chown mongodb:mongodb /tmp/mongo.key && exec docker-entrypoint.sh mongod --replSet ira-ha-rs0 --keyFile /tmp/mongo.key --bind_ip_all --port 27017 --wiredTigerCacheSizeGB 0.35"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${HA_MONGO_USER:?HA_MONGO_USER required}
+      MONGO_INITDB_ROOT_PASSWORD: ${HA_MONGO_PASSWORD:?HA_MONGO_PASSWORD required}
+    ports:
+      - "127.0.0.1:27031:27017"
+    volumes:
+      - ira-ha-mongo-1:/data/db
+      - ${H05_SECRETS_DIR}:/secrets:ro
+    networks:
+      - ira-ha-net
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "-u", "${HA_MONGO_USER}", "-p", "${HA_MONGO_PASSWORD}", "--authenticationDatabase", "admin", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      start_period: 10s
+      retries: 15
+
+  ha-mongo-2:
+    image: mongo:8.0
+    container_name: ira-ha-mongo-2
+    command: ["sh", "-c", "cp /secrets/mongo.key /tmp/mongo.key && chmod 400 /tmp/mongo.key && chown mongodb:mongodb /tmp/mongo.key && exec docker-entrypoint.sh mongod --replSet ira-ha-rs0 --keyFile /tmp/mongo.key --bind_ip_all --port 27017 --wiredTigerCacheSizeGB 0.35"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${HA_MONGO_USER:?HA_MONGO_USER required}
+      MONGO_INITDB_ROOT_PASSWORD: ${HA_MONGO_PASSWORD:?HA_MONGO_PASSWORD required}
+    ports:
+      - "127.0.0.1:27032:27017"
+    volumes:
+      - ira-ha-mongo-2:/data/db
+      - ${H05_SECRETS_DIR}:/secrets:ro
+    networks:
+      - ira-ha-net
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "-u", "${HA_MONGO_USER}", "-p", "${HA_MONGO_PASSWORD}", "--authenticationDatabase", "admin", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      start_period: 10s
+      retries: 15
+
+  ha-mongo-3:
+    image: mongo:8.0
+    container_name: ira-ha-mongo-3
+    command: ["sh", "-c", "cp /secrets/mongo.key /tmp/mongo.key && chmod 400 /tmp/mongo.key && chown mongodb:mongodb /tmp/mongo.key && exec docker-entrypoint.sh mongod --replSet ira-ha-rs0 --keyFile /tmp/mongo.key --bind_ip_all --port 27017 --wiredTigerCacheSizeGB 0.35"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${HA_MONGO_USER:?HA_MONGO_USER required}
+      MONGO_INITDB_ROOT_PASSWORD: ${HA_MONGO_PASSWORD:?HA_MONGO_PASSWORD required}
+    ports:
+      - "127.0.0.1:27033:27017"
+    volumes:
+      - ira-ha-mongo-3:/data/db
+      - ${H05_SECRETS_DIR}:/secrets:ro
+    networks:
+      - ira-ha-net
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "-u", "${HA_MONGO_USER}", "-p", "${HA_MONGO_PASSWORD}", "--authenticationDatabase", "admin", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      start_period: 10s
+      retries: 15
+
+  # ── Redis 7 Primary + Replica + 3 Sentinels ──────────────────────────
+  ha-redis-master:
+    image: redis:7-alpine
+    container_name: ira-ha-redis-master
+    command: ["redis-server", "--requirepass", "${HA_REDIS_PASSWORD:?HA_REDIS_PASSWORD required}", "--masterauth", "${HA_REDIS_PASSWORD}", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "127.0.0.1:6391:6379"
+    networks:
+      - ira-ha-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${HA_REDIS_PASSWORD}", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  ha-redis-replica:
+    image: redis:7-alpine
+    container_name: ira-ha-redis-replica
+    depends_on:
+      ha-redis-master:
+        condition: service_healthy
+    command: ["redis-server", "--replicaof", "ha-redis-master", "6379", "--requirepass", "${HA_REDIS_PASSWORD:?HA_REDIS_PASSWORD required}", "--masterauth", "${HA_REDIS_PASSWORD}", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "127.0.0.1:6392:6379"
+    networks:
+      - ira-ha-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${HA_REDIS_PASSWORD}", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  ha-sentinel-1:
+    image: redis:7-alpine
+    container_name: ira-ha-sentinel-1
+    depends_on:
+      ha-redis-master:
+        condition: service_healthy
+      ha-redis-replica:
+        condition: service_healthy
+    command: ["sh", "-c", "printf 'port 26379\\nsentinel resolve-hostnames yes\\nsentinel announce-hostnames yes\\nsentinel monitor ira-master ha-redis-master 6379 2\\nsentinel auth-pass ira-master %s\\nsentinel down-after-milliseconds ira-master 3000\\nsentinel failover-timeout ira-master 10000\\nsentinel parallel-syncs ira-master 1\\n' \"$HA_REDIS_PASSWORD\" > /tmp/sentinel.conf && exec redis-sentinel /tmp/sentinel.conf"]
+    environment:
+      HA_REDIS_PASSWORD: ${HA_REDIS_PASSWORD:?HA_REDIS_PASSWORD required}
+    ports:
+      - "127.0.0.1:26391:26379"
+    networks:
+      - ira-ha-net
+
+  ha-sentinel-2:
+    image: redis:7-alpine
+    container_name: ira-ha-sentinel-2
+    depends_on:
+      ha-redis-master:
+        condition: service_healthy
+      ha-redis-replica:
+        condition: service_healthy
+    command: ["sh", "-c", "printf 'port 26379\\nsentinel resolve-hostnames yes\\nsentinel announce-hostnames yes\\nsentinel monitor ira-master ha-redis-master 6379 2\\nsentinel auth-pass ira-master %s\\nsentinel down-after-milliseconds ira-master 3000\\nsentinel failover-timeout ira-master 10000\\nsentinel parallel-syncs ira-master 1\\n' \"$HA_REDIS_PASSWORD\" > /tmp/sentinel.conf && exec redis-sentinel /tmp/sentinel.conf"]
+    environment:
+      HA_REDIS_PASSWORD: ${HA_REDIS_PASSWORD:?HA_REDIS_PASSWORD required}
+    ports:
+      - "127.0.0.1:26392:26379"
+    networks:
+      - ira-ha-net
+
+  ha-sentinel-3:
+    image: redis:7-alpine
+    container_name: ira-ha-sentinel-3
+    depends_on:
+      ha-redis-master:
+        condition: service_healthy
+      ha-redis-replica:
+        condition: service_healthy
+    command: ["sh", "-c", "printf 'port 26379\\nsentinel resolve-hostnames yes\\nsentinel announce-hostnames yes\\nsentinel monitor ira-master ha-redis-master 6379 2\\nsentinel auth-pass ira-master %s\\nsentinel down-after-milliseconds ira-master 3000\\nsentinel failover-timeout ira-master 10000\\nsentinel parallel-syncs ira-master 1\\n' \"$HA_REDIS_PASSWORD\" > /tmp/sentinel.conf && exec redis-sentinel /tmp/sentinel.conf"]
+    environment:
+      HA_REDIS_PASSWORD: ${HA_REDIS_PASSWORD:?HA_REDIS_PASSWORD required}
+    ports:
+      - "127.0.0.1:26393:26379"
+    networks:
+      - ira-ha-net
+
+  # ── Dedicated Rate-Limit Redis (`noeviction` isolation from LRU cache) ──
+  ha-redis-ratelimit:
+    image: redis:7-alpine
+    container_name: ira-ha-redis-ratelimit
+    command: ["redis-server", "--requirepass", "${HA_RATELIMIT_REDIS_PASSWORD:?HA_RATELIMIT_REDIS_PASSWORD required}", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "noeviction"]
+    ports:
+      - "127.0.0.1:6393:6379"
+    networks:
+      - ira-ha-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${HA_RATELIMIT_REDIS_PASSWORD}", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  # ── Local SMTP Sink (Mailpit — zero external email sent) ─────────────
+  ha-mailpit:
+    image: axllent/mailpit:v1.22.3
+    container_name: ira-ha-mailpit
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+    networks:
+      - ira-ha-net
+
+  # ── Two Stateless Node.js 24 Backend Instances ───────────────────────
+  ha-backend-a:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ira-ha-backend-a
+    depends_on:
+      ha-mongo-1:
+        condition: service_healthy
+      ha-sentinel-1:
+        condition: service_started
+    environment:
+      PORT: "5000"
+      INSTANCE_ID: "ira-ha-node-a"
+      NODE_ENV: "production"
+      UV_THREADPOOL_SIZE: "8"
+      LOG_LEVEL: "warn"
+      MONGO_URI: "mongodb://${HA_MONGO_USER}:${HA_MONGO_PASSWORD}@ha-mongo-1:27017,ha-mongo-2:27017,ha-mongo-3:27017/ira_ha_test?replicaSet=ira-ha-rs0&authSource=admin&retryWrites=true&w=majority"
+      MONGO_MAX_POOL_SIZE: "30"
+      MONGO_MIN_POOL_SIZE: "4"
+      REQUIRE_TRANSACTIONS: "true"
+      REDIS_SENTINELS: "ha-sentinel-1:26379,ha-sentinel-2:26379,ha-sentinel-3:26379"
+      REDIS_SENTINEL_NAME: "ira-master"
+      REDIS_PASSWORD: "${HA_REDIS_PASSWORD}"
+      RATELIMIT_REDIS_URL: "redis://:${HA_RATELIMIT_REDIS_PASSWORD}@ha-redis-ratelimit:6379"
+      JWT_SECRET: "${HA_JWT_SECRET:?HA_JWT_SECRET required}"
+      JWT_EXPIRES_IN: "2h"
+      INTERNAL_METRICS_KEY: "${HA_INTERNAL_METRICS_KEY:?HA_INTERNAL_METRICS_KEY required}"
+      FRONTEND_URL: "https://localhost:8443"
+      CORS_ORIGINS: "https://localhost:8443,https://127.0.0.1:8443"
+      TRUST_PROXY_HOPS: "1"
+      GLOBAL_RATE_LIMIT_MAX: "5000"
+      LOGIN_IP_RATE_LIMIT_MAX: "250"
+      LOGIN_ACCOUNT_RATE_LIMIT_MAX: "5"
+      AUTH_RATE_LIMIT_MAX: "500"
+      AI_RATE_LIMIT_MAX: "500"
+      SMTP_HOST: "ha-mailpit"
+      SMTP_PORT: "1025"
+      SMTP_USER: "sink"
+      SMTP_PASS: "sink"
+      SMTP_SECURE: "false"
+      SMTP_FROM: "IRA Staging <no-reply@ira-ha.local>"
+    ports:
+      - "127.0.0.1:5201:5000"
+    networks:
+      - ira-ha-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:5000/api/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1));"]
+      interval: 5s
+      timeout: 5s
+      start_period: 15s
+      retries: 10
+
+  ha-backend-b:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ira-ha-backend-b
+    depends_on:
+      ha-mongo-1:
+        condition: service_healthy
+      ha-sentinel-1:
+        condition: service_started
+    environment:
+      PORT: "5000"
+      INSTANCE_ID: "ira-ha-node-b"
+      NODE_ENV: "production"
+      UV_THREADPOOL_SIZE: "8"
+      LOG_LEVEL: "warn"
+      MONGO_URI: "mongodb://${HA_MONGO_USER}:${HA_MONGO_PASSWORD}@ha-mongo-1:27017,ha-mongo-2:27017,ha-mongo-3:27017/ira_ha_test?replicaSet=ira-ha-rs0&authSource=admin&retryWrites=true&w=majority"
+      MONGO_MAX_POOL_SIZE: "30"
+      MONGO_MIN_POOL_SIZE: "4"
+      REQUIRE_TRANSACTIONS: "true"
+      REDIS_SENTINELS: "ha-sentinel-1:26379,ha-sentinel-2:26379,ha-sentinel-3:26379"
+      REDIS_SENTINEL_NAME: "ira-master"
+      REDIS_PASSWORD: "${HA_REDIS_PASSWORD}"
+      RATELIMIT_REDIS_URL: "redis://:${HA_RATELIMIT_REDIS_PASSWORD}@ha-redis-ratelimit:6379"
+      JWT_SECRET: "${HA_JWT_SECRET:?HA_JWT_SECRET required}"
+      JWT_EXPIRES_IN: "2h"
+      INTERNAL_METRICS_KEY: "${HA_INTERNAL_METRICS_KEY:?HA_INTERNAL_METRICS_KEY required}"
+      FRONTEND_URL: "https://localhost:8443"
+      CORS_ORIGINS: "https://localhost:8443,https://127.0.0.1:8443"
+      TRUST_PROXY_HOPS: "1"
+      GLOBAL_RATE_LIMIT_MAX: "5000"
+      LOGIN_IP_RATE_LIMIT_MAX: "250"
+      LOGIN_ACCOUNT_RATE_LIMIT_MAX: "5"
+      AUTH_RATE_LIMIT_MAX: "500"
+      AI_RATE_LIMIT_MAX: "500"
+      SMTP_HOST: "ha-mailpit"
+      SMTP_PORT: "1025"
+      SMTP_USER: "sink"
+      SMTP_PASS: "sink"
+      SMTP_SECURE: "false"
+      SMTP_FROM: "IRA Staging <no-reply@ira-ha.local>"
+    ports:
+      - "127.0.0.1:5202:5000"
+    networks:
+      - ira-ha-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:5000/api/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1));"]
+      interval: 5s
+      timeout: 5s
+      start_period: 15s
+      retries: 10
+
+  # ── Nginx TLS 1.2/1.3 Reverse Proxy + Production Frontend ────────────
+  ha-proxy:
+    image: nginx:alpine
+    container_name: ira-ha-proxy
+    depends_on:
+      ha-backend-a:
+        condition: service_healthy
+      ha-backend-b:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8090:80"
+      - "127.0.0.1:8443:443"
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+      - ./infra/nginx.ha-test.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${H05_SECRETS_DIR}:/etc/nginx/certs:ro
+    networks:
+      - ira-ha-net
+    healthcheck:
+      test: ["CMD", "wget", "--no-check-certificate", "-qO-", "https://127.0.0.1:443/api/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  ira-ha-mongo-1:
+    name: ira-ha-mongo-1
+  ira-ha-mongo-2:
+    name: ira-ha-mongo-2
+  ira-ha-mongo-3:
+    name: ira-ha-mongo-3
+
+networks:
+  ira-ha-net:
+    name: ira-ha-net
+    driver: bridge

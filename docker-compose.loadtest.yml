@@ -1,0 +1,174 @@
+# Isolated Multi-Instance Load-Testing Infrastructure for IRA (Phase H-01)
+#
+# SAFETY & ISOLATION:
+#  - Separate Compose project name (`ira-loadtest`) — NEVER touches `docker-compose.yml` or `docker-compose.replica-set.yml`.
+#  - Dedicated loopback-only host ports:
+#      Nginx LB + Production Frontend: http://127.0.0.1:8088
+#      Backend A direct (debug/test):  http://127.0.0.1:5101
+#      Backend B direct (debug/test):  http://127.0.0.1:5102
+#      MongoDB RS direct (seed/audit): 127.0.0.1:27021
+#      Redis direct (metrics/test):    127.0.0.1:6381
+#  - Dedicated disposable named volumes (`ira-lt-*`).
+#  - Disposable test database: `ira_loadtest` (NEVER `microlend`).
+#  - Test-only secrets — NEVER use in production.
+#
+# NOTE: Single-node replica set enables real ACID transaction load testing;
+#       it is NOT production high availability.
+
+name: ira-loadtest
+
+services:
+  mongo-lt:
+    image: mongo:8.0
+    container_name: ira-lt-mongo
+    command: ["mongod", "--replSet", "lt-rs0", "--bind_ip_all", "--port", "27017", "--wiredTigerCacheSizeGB", "0.5"]
+    ports:
+      - "127.0.0.1:27021:27017"
+    volumes:
+      - ira-lt-mongo-data:/data/db
+      - ira-lt-mongo-config:/data/configdb
+    networks:
+      - ira-lt-net
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mongosh",
+          "--quiet",
+          "--eval",
+          "const h = db.adminCommand({ hello: 1 }); if (h.setName === 'lt-rs0' && h.isWritablePrimary) { quit(0); } try { rs.initiate({ _id: 'lt-rs0', members: [{ _id: 0, host: 'mongo-lt:27017' }] }); } catch (e) { if (!/already initialized/i.test(e.message)) { quit(1); } } const h2 = db.adminCommand({ hello: 1 }); quit(h2.setName === 'lt-rs0' && h2.isWritablePrimary ? 0 : 1);"
+        ]
+      interval: 5s
+      timeout: 10s
+      start_period: 10s
+      retries: 15
+
+  redis-lt:
+    image: redis:7-alpine
+    container_name: ira-lt-redis
+    command: ["redis-server", "--requirepass", "ira-loadtest-redis-only", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "127.0.0.1:6381:6379"
+    networks:
+      - ira-lt-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "ira-loadtest-redis-only", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend-a:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ira-lt-backend-a
+    depends_on:
+      mongo-lt:
+        condition: service_healthy
+      redis-lt:
+        condition: service_healthy
+    environment:
+      PORT: "5000"
+      INSTANCE_ID: "ira-node-a"
+      NODE_ENV: "production"
+      UV_THREADPOOL_SIZE: "8"
+      LOG_LEVEL: "warn"
+      MONGO_URI: "mongodb://mongo-lt:27017/ira_loadtest?replicaSet=lt-rs0"
+      MONGO_MAX_POOL_SIZE: "40"
+      MONGO_MIN_POOL_SIZE: "5"
+      REQUIRE_TRANSACTIONS: "true"
+      REDIS_URL: "redis://:ira-loadtest-redis-only@redis-lt:6379"
+      JWT_SECRET: "ira-phase-h01-disposable-loadtest-jwt-secret-key-min-32-chars"
+      JWT_EXPIRES_IN: "2h"
+      FRONTEND_URL: "http://127.0.0.1:8088"
+      CORS_ORIGINS: "http://127.0.0.1:8088,http://localhost:8088"
+      TRUST_PROXY_HOPS: "1"
+      GLOBAL_RATE_LIMIT_MAX: "5000"
+      LOGIN_IP_RATE_LIMIT_MAX: "250"
+      LOGIN_ACCOUNT_RATE_LIMIT_MAX: "5"
+      AUTH_RATE_LIMIT_MAX: "500"
+      AI_RATE_LIMIT_MAX: "500"
+    ports:
+      - "127.0.0.1:5101:5000"
+    networks:
+      - ira-lt-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:5000/api/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1));"]
+      interval: 5s
+      timeout: 5s
+      start_period: 15s
+      retries: 10
+
+  backend-b:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ira-lt-backend-b
+    depends_on:
+      mongo-lt:
+        condition: service_healthy
+      redis-lt:
+        condition: service_healthy
+    environment:
+      PORT: "5000"
+      INSTANCE_ID: "ira-node-b"
+      NODE_ENV: "production"
+      UV_THREADPOOL_SIZE: "8"
+      LOG_LEVEL: "warn"
+      MONGO_URI: "mongodb://mongo-lt:27017/ira_loadtest?replicaSet=lt-rs0"
+      MONGO_MAX_POOL_SIZE: "40"
+      MONGO_MIN_POOL_SIZE: "5"
+      REQUIRE_TRANSACTIONS: "true"
+      REDIS_URL: "redis://:ira-loadtest-redis-only@redis-lt:6379"
+      JWT_SECRET: "ira-phase-h01-disposable-loadtest-jwt-secret-key-min-32-chars"
+      JWT_EXPIRES_IN: "2h"
+      FRONTEND_URL: "http://127.0.0.1:8088"
+      CORS_ORIGINS: "http://127.0.0.1:8088,http://localhost:8088"
+      TRUST_PROXY_HOPS: "1"
+      GLOBAL_RATE_LIMIT_MAX: "5000"
+      LOGIN_IP_RATE_LIMIT_MAX: "250"
+      LOGIN_ACCOUNT_RATE_LIMIT_MAX: "5"
+      AUTH_RATE_LIMIT_MAX: "500"
+      AI_RATE_LIMIT_MAX: "500"
+    ports:
+      - "127.0.0.1:5102:5000"
+    networks:
+      - ira-lt-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:5000/api/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1));"]
+      interval: 5s
+      timeout: 5s
+      start_period: 15s
+      retries: 10
+
+  proxy-frontend:
+    image: nginx:alpine
+    container_name: ira-lt-proxy
+    depends_on:
+      backend-a:
+        condition: service_healthy
+      backend-b:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8088:80"
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+      - ./loadtest/nginx.loadtest.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - ira-lt-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:80/api/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  ira-lt-mongo-data:
+    name: ira-lt-mongo-data
+  ira-lt-mongo-config:
+    name: ira-lt-mongo-config
+
+networks:
+  ira-lt-net:
+    name: ira-lt-net
+    driver: bridge

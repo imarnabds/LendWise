@@ -1,0 +1,98 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.headerBar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.pageHeading {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ira-text-primary);
+  margin: 0;
+}
+
+.pageSub {
+  font-size: 0.85rem;
+  color: var(--ira-text-muted);
+  margin-top: 0.25rem;
+}
+
+.headerActions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.chartsGrid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 1024px) {
+  .chartsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chartContainer {
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tableContainer {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th {
+  padding: 0.9rem 1.25rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ira-text-muted);
+  background: var(--ira-glass-bg-subtle);
+  border-bottom: 1px solid var(--ira-glass-border);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.95rem 1.25rem;
+  border-bottom: 1px solid var(--ira-glass-border);
+  font-size: 0.9rem;
+  color: var(--ira-text-secondary);
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover td {
+  background: var(--ira-glass-bg-subtle);
+}
+
+.strongCell {
+  font-weight: 600;
+  color: var(--ira-text-primary);
+}
+
+.amtCell {
+  font-weight: 700;
+  color: var(--ira-mint);
+}

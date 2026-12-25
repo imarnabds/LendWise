@@ -1,0 +1,365 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+/* ── Account Overview Hero Card ─────────────────────────────── */
+.accountHeroCard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.userInfoGroup {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    min-width: 0;
+}
+
+.avatarCircle {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-family: var(--font-family-heading);
+    flex-shrink: 0;
+}
+
+.avatarLender {
+    background: var(--ira-mint-tint-strong);
+    color: var(--ira-mint-bright);
+    border: 1px solid var(--ira-glass-border-mint);
+}
+
+.avatarBorrower {
+    background: var(--ira-coral-tint);
+    color: var(--ira-coral);
+    border: 1px solid var(--ira-glass-border-coral);
+}
+
+.userDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+.userName {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ira-text-primary);
+    margin: 0;
+    letter-spacing: -0.015em;
+}
+
+.userContact {
+    font-size: 0.84rem;
+    color: var(--ira-text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+}
+
+.contactItem {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* ── Role Banner ────────────────────────────────────────────── */
+.roleBanner {
+    display: flex;
+    flex-direction: column;
+    padding: 0.85rem 1.15rem;
+    border-radius: var(--ira-radius-md);
+    min-width: 240px;
+    max-width: 340px;
+    border: 1px solid var(--ira-glass-border);
+    background: var(--ira-overlay-subtle);
+}
+
+.roleBannerLender {
+    border-color: var(--ira-glass-border-mint);
+}
+
+.roleBannerBorrower {
+    border-color: var(--ira-glass-border-coral);
+}
+
+.roleTagRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.35rem;
+}
+
+.roleBadgePill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--ira-radius-full);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.rolePillLender {
+    background: var(--ira-mint-tint);
+    color: var(--ira-mint);
+    border: 1px solid var(--ira-glass-border-mint);
+}
+
+.rolePillBorrower {
+    background: var(--ira-coral-tint);
+    color: var(--ira-coral);
+    border: 1px solid var(--ira-glass-border-coral);
+}
+
+.roleActiveDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.dotLender {
+    background: var(--ira-mint);
+}
+
+.dotBorrower {
+    background: var(--ira-coral);
+}
+
+.roleDescription {
+    font-size: 0.78rem;
+    color: var(--ira-text-muted);
+    line-height: 1.45;
+    margin: 0;
+}
+
+/* ── Section Header ─────────────────────────────────────────── */
+.sectionHeader {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--ira-glass-border);
+}
+
+.sectionTitle {
+    font-family: var(--font-family-heading);
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--ira-text-primary);
+    margin: 0;
+}
+
+.sectionSub {
+    font-size: 0.83rem;
+    color: var(--ira-text-muted);
+    margin: 0.2rem 0 0;
+}
+
+/* ── Profile Account Type Box ───────────────────────────────── */
+.accountTypeContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+}
+
+.fieldLabel {
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: var(--ira-text-secondary);
+}
+
+.roleFieldBox {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding: 0.8rem 1rem;
+    background: var(--ira-bg-elevated);
+    border: 1px solid var(--ira-glass-border-strong);
+    border-radius: var(--ira-radius-sm);
+}
+
+.roleFieldPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.roleFieldLenderText {
+    color: var(--ira-mint);
+}
+
+.roleFieldBorrowerText {
+    color: var(--ira-coral);
+}
+
+.roleFieldNotice {
+    font-size: 0.75rem;
+    color: var(--ira-text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.formContainer {
+    display: flex;
+    flex-direction: column;
+}
+
+.row {
+    display: flex;
+    gap: 1.15rem;
+    margin-bottom: 0.75rem;
+}
+
+@media (max-width: 640px) {
+    .row {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+}
+
+.row > * {
+    flex: 1;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.75rem;
+}
+
+.preferences {
+    display: flex;
+    flex-direction: column;
+}
+
+.prefItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.prefTitle {
+    font-family: var(--font-family-heading);
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--ira-text-primary);
+    margin: 0 0 0.2rem;
+}
+
+.prefDesc {
+    font-size: 0.84rem;
+    color: var(--ira-text-muted);
+    margin: 0;
+}
+
+.prefDivider {
+    height: 1px;
+    background: var(--ira-glass-border);
+    margin: 1.25rem 0;
+}
+
+.langSelect {
+    min-height: 40px;
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--ira-radius-sm);
+    border: 1px solid var(--ira-glass-border-strong);
+    background: var(--ira-bg-elevated);
+    color: var(--ira-text-primary);
+    font-size: 0.88rem;
+    cursor: pointer;
+    outline: none;
+}
+
+.langSelect:focus {
+    border-color: var(--ira-mint);
+    box-shadow: 0 0 0 3px var(--ira-mint-tint);
+}
+
+.langSelect option {
+    background: var(--ira-bg-elevated);
+    color: var(--ira-text-primary);
+}
+
+/* Custom Theme Toggle */
+.themeToggle {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.themeInput {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.themeSlider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: var(--ira-bg-surface);
+    border: 1px solid var(--ira-glass-border-strong);
+    transition: background var(--ira-t-base) var(--ira-ease);
+    border-radius: 999px;
+}
+
+.themeToggle .themeInput:checked + .themeSlider {
+    background: rgba(47, 224, 176, 0.2);
+    border-color: var(--ira-glass-border-mint);
+}
+
+.themeToggle .themeInput:focus-visible + .themeSlider {
+    box-shadow: var(--ira-focus-ring);
+}
+
+.themeKnob {
+    position: absolute;
+    height: 22px;
+    width: 22px;
+    left: 2px;
+    bottom: 2px;
+    background: var(--ira-text-primary);
+    transition: transform var(--ira-t-base) var(--ira-ease);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.themeToggle .themeInput:checked + .themeSlider .themeKnob {
+    transform: translateX(24px);
+    background: var(--ira-bg-primary);
+}
+
+.sunIcon {
+    color: #F59E0B;
+}
+
+.moonIcon {
+    color: var(--ira-mint);
+}
