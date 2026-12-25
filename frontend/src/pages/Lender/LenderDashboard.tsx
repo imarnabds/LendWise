@@ -30,6 +30,7 @@ import { GlassPanel } from '../../design-system/components/GlassPanel';
 import { StatCard } from '../../design-system/components/StatCard';
 import { SkeletonCards, ErrorState, EmptyState } from '../../design-system/components/StateViews';
 import { StatusBadge } from '../../design-system/components/StatusBadge';
+import { ScrollReveal, ScrollStagger, ScrollStaggerItem } from '../../components/ScrollReveal';
 import { useAuth } from '../../context/AuthContext';
 import { apiGetLoanDashboard, apiGetPayments } from '../../api';
 import { onPaymentCreated } from '../../services/socket';
@@ -165,7 +166,7 @@ export const LenderDashboard: React.FC = () => {
   return (
     <div className={styles.container}>
       {/* Welcome / Command Bar */}
-      <div className={styles.welcomeRow}>
+      <ScrollReveal immediate direction="up" distance={16} duration={0.45} className={styles.welcomeRow}>
         <div>
           <h2 className={styles.welcomeTitle}>Welcome back, {firstName}</h2>
           <p className={styles.welcomeSub}>{todayLabel} · Portfolio snapshot synchronized live</p>
@@ -178,81 +179,98 @@ export const LenderDashboard: React.FC = () => {
           <UserPlus size={17} />
           <span>New Loan</span>
         </button>
-      </div>
+      </ScrollReveal>
 
       {/* Primary KPI Grid */}
-      <div className={styles.statsGrid}>
-        <StatCard
-          label={t('dashboard.totalAmountLent', 'Total Lent')}
-          value={formatINR(stats.totalAmountLent)}
-          subtext={`${stats.activeLoans} active loan${stats.activeLoans === 1 ? '' : 's'}`}
-          icon={<Wallet size={19} />}
-          tone="mint"
-          featured
-        />
-        <StatCard
-          label="Amount Collected"
-          value={formatINR(stats.totalPaid)}
-          subtext={`Est. monthly interest: ${formatINR(stats.monthlyInterest)}`}
-          icon={<Coins size={19} />}
-          tone="teal"
-        />
-        <StatCard
-          label={t('dashboard.remainingBalance', 'Outstanding Balance')}
-          value={formatINR(stats.remainingBalance)}
-          subtext={`${stats.totalBorrowers} active borrower${stats.totalBorrowers === 1 ? '' : 's'}`}
-          icon={<TrendingUp size={19} />}
-          tone="neutral"
-        />
-        <StatCard
-          label={t('dashboard.overdueAccounts', 'Overdue Accounts')}
-          value={stats.overdueAccounts}
-          subtext={`${stats.pendingPayments} pending follow-up`}
-          icon={stats.overdueAccounts > 0 ? <AlertCircle size={19} /> : <Calendar size={19} />}
-          tone={stats.overdueAccounts > 0 ? 'coral' : 'mint'}
-        />
-      </div>
+      <ScrollStagger immediate staggerDelay={0.06} className={styles.statsGrid}>
+        <ScrollStaggerItem direction="up" distance={18} duration={0.45} style={{ display: 'flex', flexDirection: 'column' }}>
+          <StatCard
+            label={t('dashboard.totalAmountLent', 'Total Lent')}
+            value={formatINR(stats.totalAmountLent)}
+            subtext={`${stats.activeLoans} active loan${stats.activeLoans === 1 ? '' : 's'}`}
+            icon={<Wallet size={19} />}
+            tone="mint"
+            featured
+          />
+        </ScrollStaggerItem>
+        <ScrollStaggerItem direction="up" distance={18} duration={0.45} style={{ display: 'flex', flexDirection: 'column' }}>
+          <StatCard
+            label="Amount Collected"
+            value={formatINR(stats.totalPaid)}
+            subtext={`Est. monthly interest: ${formatINR(stats.monthlyInterest)}`}
+            icon={<Coins size={19} />}
+            tone="teal"
+          />
+        </ScrollStaggerItem>
+        <ScrollStaggerItem direction="up" distance={18} duration={0.45} style={{ display: 'flex', flexDirection: 'column' }}>
+          <StatCard
+            label={t('dashboard.remainingBalance', 'Outstanding Balance')}
+            value={formatINR(stats.remainingBalance)}
+            subtext={`${stats.totalBorrowers} active borrower${stats.totalBorrowers === 1 ? '' : 's'}`}
+            icon={<TrendingUp size={19} />}
+            tone="neutral"
+          />
+        </ScrollStaggerItem>
+        <ScrollStaggerItem direction="up" distance={18} duration={0.45} style={{ display: 'flex', flexDirection: 'column' }}>
+          <StatCard
+            label={t('dashboard.overdueAccounts', 'Overdue Accounts')}
+            value={stats.overdueAccounts}
+            subtext={`${stats.pendingPayments} pending follow-up`}
+            icon={stats.overdueAccounts > 0 ? <AlertCircle size={19} /> : <Calendar size={19} />}
+            tone={stats.overdueAccounts > 0 ? 'coral' : 'mint'}
+          />
+        </ScrollStaggerItem>
+      </ScrollStagger>
 
       {/* Secondary Mini Stat Strip */}
-      <div className={styles.miniStrip}>
-        <GlassPanel variant="subtle" padding="sm" radius="md" className={styles.miniTile}>
-          <Users size={16} className={styles.mintIcon} />
-          <span>{t('dashboard.totalBorrowers', 'Total Borrowers')}:</span>
-          <strong className="ira-tabular">{stats.totalBorrowers}</strong>
-        </GlassPanel>
-        <GlassPanel variant="subtle" padding="sm" radius="md" className={styles.miniTile}>
-          <TrendingUp size={16} className={styles.tealIcon} />
-          <span>{t('dashboard.monthlyInterest', 'Monthly Interest')}:</span>
-          <strong className="ira-tabular">{formatINR(stats.monthlyInterest)}</strong>
-        </GlassPanel>
-        <GlassPanel variant="subtle" padding="sm" radius="md" className={styles.miniTile}>
-          <Calendar size={16} className={styles.coralIcon} />
-          <span>{t('dashboard.pendingPayments', 'Pending Payments')}:</span>
-          <strong className="ira-tabular">{stats.pendingPayments}</strong>
-        </GlassPanel>
-      </div>
+      <ScrollStagger staggerDelay={0.05} className={styles.miniStrip}>
+        <ScrollStaggerItem direction="up" distance={14} duration={0.4}>
+          <GlassPanel variant="subtle" padding="sm" radius="md" className={styles.miniTile}>
+            <Users size={16} className={styles.mintIcon} />
+            <span>{t('dashboard.totalBorrowers', 'Total Borrowers')}:</span>
+            <strong className="ira-tabular">{stats.totalBorrowers}</strong>
+          </GlassPanel>
+        </ScrollStaggerItem>
+        <ScrollStaggerItem direction="up" distance={14} duration={0.4}>
+          <GlassPanel variant="subtle" padding="sm" radius="md" className={styles.miniTile}>
+            <TrendingUp size={16} className={styles.tealIcon} />
+            <span>{t('dashboard.monthlyInterest', 'Monthly Interest')}:</span>
+            <strong className="ira-tabular">{formatINR(stats.monthlyInterest)}</strong>
+          </GlassPanel>
+        </ScrollStaggerItem>
+        <ScrollStaggerItem direction="up" distance={14} duration={0.4}>
+          <GlassPanel variant="subtle" padding="sm" radius="md" className={styles.miniTile}>
+            <Calendar size={16} className={styles.coralIcon} />
+            <span>{t('dashboard.pendingPayments', 'Pending Payments')}:</span>
+            <strong className="ira-tabular">{stats.pendingPayments}</strong>
+          </GlassPanel>
+        </ScrollStaggerItem>
+      </ScrollStagger>
 
       {/* Quick Actions */}
-      <div className={styles.quickGrid}>
+      <ScrollStagger staggerDelay={0.06} className={styles.quickGrid}>
         {quickActions.map((qa) => (
-          <button
-            key={qa.to}
-            type="button"
-            onClick={() => navigate(qa.to)}
-            className={styles.quickCard}
-          >
-            <span className={`${styles.quickIcon} ${styles[`qa_${qa.accent}`]}`}>{qa.icon}</span>
-            <span className={styles.quickText}>
-              <span className={styles.quickLabel}>{qa.label}</span>
-              <span className={styles.quickSub}>{qa.sub}</span>
-            </span>
-            <ArrowUpRight size={16} className={styles.quickArrow} />
-          </button>
+          <ScrollStaggerItem key={qa.to} direction="up" distance={16} duration={0.42} style={{ display: 'flex' }}>
+            <button
+              type="button"
+              onClick={() => navigate(qa.to)}
+              className={styles.quickCard}
+              style={{ width: '100%' }}
+            >
+              <span className={`${styles.quickIcon} ${styles[`qa_${qa.accent}`]}`}>{qa.icon}</span>
+              <span className={styles.quickText}>
+                <span className={styles.quickLabel}>{qa.label}</span>
+                <span className={styles.quickSub}>{qa.sub}</span>
+              </span>
+              <ArrowUpRight size={16} className={styles.quickArrow} />
+            </button>
+          </ScrollStaggerItem>
         ))}
-      </div>
+      </ScrollStagger>
 
       {/* Charts */}
       <div className={styles.chartsGrid}>
+        <ScrollReveal direction="up" distance={22} duration={0.5} style={{ display: 'flex', flexDirection: 'column' }}>
         <Card
           title={
             timeframe === 'daily' ? 'Daily Collection Trend' :
@@ -315,7 +333,9 @@ export const LenderDashboard: React.FC = () => {
             )}
           </div>
         </Card>
+        </ScrollReveal>
 
+        <ScrollReveal direction="up" distance={22} delay={0.08} duration={0.5} style={{ display: 'flex', flexDirection: 'column' }}>
         <Card title={t('dashboard.loanPortfolioStatus', 'Loan Distribution')} subtitle="Status breakdown across portfolio">
           <div className={styles.chartWrap}>
             {translatedPortfolio.some((i) => i.value > 0) ? (
@@ -365,9 +385,11 @@ export const LenderDashboard: React.FC = () => {
             )}
           </div>
         </Card>
+        </ScrollReveal>
       </div>
 
       {/* Recent Transactions */}
+      <ScrollReveal direction="up" distance={22} duration={0.5}>
       <Card
         title="Recent Payment Activity"
         subtitle="Latest repayments recorded on your portfolio"
@@ -404,6 +426,7 @@ export const LenderDashboard: React.FC = () => {
           />
         )}
       </Card>
+      </ScrollReveal>
     </div>
   );
 };

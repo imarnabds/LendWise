@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import {
     ShieldCheck, Eye, LayoutDashboard, CheckCircle2,
@@ -9,12 +10,19 @@ import {
 } from 'lucide-react';
 import { IraLogo } from '../design-system/components/IraLogo';
 import { Modal } from '../components/Modal';
+import { ScrollReveal, ScrollStagger, ScrollStaggerItem } from '../components/ScrollReveal';
 
 export const Landing: React.FC = () => {
     const navigate = useNavigate();
     const { user, setRoleSelection } = useAuth();
     const [activeModal, setActiveModal] = useState<'about' | 'privacy' | 'support' | 'guide' | null>(null);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const { scrollYProgress } = useScroll();
+    const scrollProgressScale = useSpring(scrollYProgress, {
+        stiffness: 180,
+        damping: 30,
+        restDelta: 0.001
+    });
 
     const handleRoleSelect = (role: 'lender' | 'borrower') => {
         setRoleSelection(role);
@@ -170,51 +178,66 @@ export const Landing: React.FC = () => {
                         </div>
                     </div>
                 )}
+                <motion.div
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] pointer-events-none"
+                    style={{
+                        scaleX: scrollProgressScale,
+                        transformOrigin: '0% 50%',
+                        background: 'linear-gradient(90deg, var(--ira-mint), var(--ira-teal), var(--ira-coral))'
+                    }}
+                />
             </header>
 
             {/* ── HERO ── */}
             <section className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-16 sm:pt-20 pb-20 lg:pb-24">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                     {/* Left Copy */}
-                    <div className="lg:col-span-6 flex flex-col items-start text-left">
-                        <span
-                            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide mb-6"
-                            style={{
-                                background: 'var(--ira-mint-tint)',
-                                border: '1px solid var(--ira-glass-border-mint)',
-                                color: 'var(--ira-mint)'
-                            }}
-                        >
-                            <ShieldCheck size={14} aria-hidden="true" />
-                            Loan Management &amp; Financial Operations
-                        </span>
+                    <ScrollStagger immediate staggerDelay={0.07} className="lg:col-span-6 flex flex-col items-start text-left">
+                        <ScrollStaggerItem direction="up" distance={16}>
+                            <span
+                                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide mb-6"
+                                style={{
+                                    background: 'var(--ira-mint-tint)',
+                                    border: '1px solid var(--ira-glass-border-mint)',
+                                    color: 'var(--ira-mint)'
+                                }}
+                            >
+                                <ShieldCheck size={14} aria-hidden="true" />
+                                Loan Management &amp; Financial Operations
+                            </span>
+                        </ScrollStaggerItem>
 
-                        <h1
-                            className="font-bold tracking-tight mb-5"
-                            style={{
-                                fontSize: 'clamp(2.25rem, 4.8vw, 3.85rem)',
-                                lineHeight: 1.08,
-                                letterSpacing: '-0.03em',
-                                color: 'var(--ira-text-primary)',
-                                margin: '0 0 1.25rem'
-                            }}
-                        >
-                            Your Lending Business.{' '}
-                            <span style={{ color: 'var(--ira-mint)' }}>Beautifully in Control.</span>
-                        </h1>
+                        <ScrollStaggerItem direction="up" distance={22}>
+                            <h1
+                                className="font-bold tracking-tight mb-5"
+                                style={{
+                                    fontSize: 'clamp(2.25rem, 4.8vw, 3.85rem)',
+                                    lineHeight: 1.08,
+                                    letterSpacing: '-0.03em',
+                                    color: 'var(--ira-text-primary)',
+                                    margin: '0 0 1.25rem'
+                                }}
+                            >
+                                Your Lending Business.{' '}
+                                <span style={{ color: 'var(--ira-mint)' }}>Beautifully in Control.</span>
+                            </h1>
+                        </ScrollStaggerItem>
 
-                        <p
-                            className="leading-relaxed mb-8 max-w-xl"
-                            style={{
-                                fontSize: 'clamp(0.98rem, 1.4vw, 1.12rem)',
-                                color: 'var(--ira-text-secondary)',
-                                margin: '0 0 2rem'
-                            }}
-                        >
-                            Manage borrowers, track repayments, monitor outstanding balances, and understand your lending portfolio through one intelligent financial workspace.
-                        </p>
+                        <ScrollStaggerItem direction="up" distance={18}>
+                            <p
+                                className="leading-relaxed mb-8 max-w-xl"
+                                style={{
+                                    fontSize: 'clamp(0.98rem, 1.4vw, 1.12rem)',
+                                    color: 'var(--ira-text-secondary)',
+                                    margin: '0 0 2rem'
+                                }}
+                            >
+                                Manage borrowers, track repayments, monitor outstanding balances, and understand your lending portfolio through one intelligent financial workspace.
+                            </p>
+                        </ScrollStaggerItem>
 
-                        <div className="flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto">
+                        <ScrollStaggerItem direction="up" distance={18} className="flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto">
                             <button
                                 type="button"
                                 onClick={() => navigate('/signup')}
@@ -239,9 +262,9 @@ export const Landing: React.FC = () => {
                             >
                                 Log In to Workspace
                             </button>
-                        </div>
+                        </ScrollStaggerItem>
 
-                        <div className="flex flex-wrap gap-x-6 gap-y-2 mt-8 text-xs font-medium" style={{ color: 'var(--ira-text-muted)' }}>
+                        <ScrollStaggerItem direction="up" distance={14} className="flex flex-wrap gap-x-6 gap-y-2 mt-8 text-xs font-medium" style={{ color: 'var(--ira-text-muted)' }}>
                             <span className="inline-flex items-center gap-1.5">
                                 <Lock size={13} style={{ color: 'var(--ira-mint)' }} aria-hidden="true" /> Role-isolated accounts
                             </span>
@@ -251,11 +274,11 @@ export const Landing: React.FC = () => {
                             <span className="inline-flex items-center gap-1.5">
                                 <FileSpreadsheet size={13} style={{ color: 'var(--ira-mint)' }} aria-hidden="true" /> PDF &amp; Excel exports
                             </span>
-                        </div>
-                    </div>
+                        </ScrollStaggerItem>
+                    </ScrollStagger>
 
                     {/* Right Layered Floating Preview (explicitly labeled illustrative static marketing visual) */}
-                    <div className="lg:col-span-6 relative">
+                    <ScrollReveal immediate direction="right" distance={30} delay={0.14} scale={0.97} className="lg:col-span-6 relative">
                         <div
                             className="rounded-[26px] p-5 sm:p-6 relative"
                             style={{
@@ -325,11 +348,19 @@ export const Landing: React.FC = () => {
                                 </div>
                                 <div className="flex items-end gap-2 h-24">
                                     {[38, 56, 44, 72, 60, 84, 68].map((h, i) => (
-                                        <div
+                                        <motion.div
                                             key={i}
                                             className="flex-1 rounded-t-md"
+                                            initial={{ scaleY: 0.08, opacity: 0.35 }}
+                                            animate={{ scaleY: 1, opacity: 1 }}
+                                            transition={{
+                                                duration: 0.55,
+                                                delay: 0.25 + i * 0.06,
+                                                ease: [0.22, 1, 0.36, 1]
+                                            }}
                                             style={{
                                                 height: `${h}%`,
+                                                transformOrigin: 'bottom',
                                                 background:
                                                     i === 5
                                                         ? 'linear-gradient(180deg, var(--ira-mint-bright), var(--ira-teal-deep))'
@@ -360,22 +391,22 @@ export const Landing: React.FC = () => {
                                 ))}
                             </div>
                         </div>
-                    </div>
+                    </ScrollReveal>
                 </div>
             </section>
 
             {/* ── CAPABILITIES ── */}
             <section id="capabilities" className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-20 scroll-mt-20">
-                <div className="text-center max-w-2xl mx-auto mb-12">
+                <ScrollReveal direction="up" distance={22} className="text-center max-w-2xl mx-auto mb-12">
                     <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3" style={{ color: 'var(--ira-text-primary)' }}>
                         Built for Financial Clarity
                     </h2>
                     <p className="text-sm sm:text-base m-0" style={{ color: 'var(--ira-text-secondary)' }}>
                         Core engineering capabilities powering IRA lending and repayment operations.
                     </p>
-                </div>
+                </ScrollReveal>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <ScrollStagger staggerDelay={0.08} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {[
                         { icon: Landmark, title: 'Authoritative Ledger', tag: 'MongoDB Core', desc: 'Loan balances, repayments, and statuses are managed server-side.', accent: 'var(--ira-mint)' },
                         { icon: Wifi, title: 'Real-Time Sync', tag: 'Socket.IO', desc: 'Payment updates notify connected lender and borrower views immediately.', accent: 'var(--ira-teal)' },
@@ -384,8 +415,10 @@ export const Landing: React.FC = () => {
                     ].map((item) => {
                         const Icon = item.icon;
                         return (
-                            <div
+                            <ScrollStaggerItem
                                 key={item.title}
+                                direction="up"
+                                distance={24}
                                 className="p-6 rounded-2xl flex flex-col gap-3"
                                 style={{
                                     background: 'var(--ira-glass-bg)',
@@ -412,26 +445,28 @@ export const Landing: React.FC = () => {
                                 <p className="text-sm leading-relaxed m-0" style={{ color: 'var(--ira-text-secondary)' }}>
                                     {item.desc}
                                 </p>
-                            </div>
+                            </ScrollStaggerItem>
                         );
                     })}
-                </div>
+                </ScrollStagger>
             </section>
 
             {/* ── LENDER & BORROWER SOLUTIONS ── */}
             <section id="solutions" className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-20 scroll-mt-20">
-                <div className="text-center max-w-2xl mx-auto mb-12">
+                <ScrollReveal direction="up" distance={22} className="text-center max-w-2xl mx-auto mb-12">
                     <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3" style={{ color: 'var(--ira-text-primary)' }}>
                         Two Workspaces. One Shared Truth.
                     </h2>
                     <p className="text-sm sm:text-base m-0" style={{ color: 'var(--ira-text-secondary)' }}>
                         Purpose-built experiences for lenders managing portfolios and borrowers tracking dues.
                     </p>
-                </div>
+                </ScrollReveal>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Lenders */}
-                    <div
+                    <ScrollReveal
+                        direction="left"
+                        distance={28}
                         className="p-8 rounded-3xl flex flex-col"
                         style={{
                             background: 'var(--ira-card-hero-bg)',
@@ -464,10 +499,13 @@ export const Landing: React.FC = () => {
                             <span>Start as Lender</span>
                             <ChevronRight size={17} />
                         </button>
-                    </div>
+                    </ScrollReveal>
 
                     {/* Borrowers */}
-                    <div
+                    <ScrollReveal
+                        direction="right"
+                        distance={28}
+                        delay={0.08}
                         className="p-8 rounded-3xl flex flex-col"
                         style={{
                             background: 'var(--ira-card-coral-bg)',
@@ -501,22 +539,22 @@ export const Landing: React.FC = () => {
                             <span>Start as Borrower</span>
                             <ChevronRight size={17} style={{ color: 'var(--ira-coral)' }} />
                         </button>
-                    </div>
+                    </ScrollReveal>
                 </div>
             </section>
 
             {/* ── WORKFLOW ── */}
             <section id="workflow" className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-20 scroll-mt-20">
-                <div className="text-center max-w-2xl mx-auto mb-14">
+                <ScrollReveal direction="up" distance={22} className="text-center max-w-2xl mx-auto mb-14">
                     <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3" style={{ color: 'var(--ira-text-primary)' }}>
                         Clear Lending Workflow
                     </h2>
                     <p className="text-sm sm:text-base m-0" style={{ color: 'var(--ira-text-secondary)' }}>
                         From account setup to loan closure, every step is recorded cleanly.
                     </p>
-                </div>
+                </ScrollReveal>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <ScrollStagger staggerDelay={0.07} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                     {[
                         { icon: UserCheck, title: '1. Register', desc: 'Sign up as a Lender or Borrower securely.' },
                         { icon: Users, title: '2. Onboard', desc: 'Invite borrowers with one-time activation links.' },
@@ -526,8 +564,11 @@ export const Landing: React.FC = () => {
                     ].map((step) => {
                         const Icon = step.icon;
                         return (
-                            <div
+                            <ScrollStaggerItem
                                 key={step.title}
+                                direction="up"
+                                distance={24}
+                                scale={0.96}
                                 className="p-5 rounded-2xl text-center flex flex-col items-center gap-3"
                                 style={{
                                     background: 'var(--ira-glass-bg)',
@@ -546,15 +587,15 @@ export const Landing: React.FC = () => {
                                 </div>
                                 <h4 className="text-sm font-semibold m-0" style={{ color: 'var(--ira-text-primary)' }}>{step.title}</h4>
                                 <p className="text-xs leading-relaxed m-0" style={{ color: 'var(--ira-text-muted)' }}>{step.desc}</p>
-                            </div>
+                            </ScrollStaggerItem>
                         );
                     })}
-                </div>
+                </ScrollStagger>
             </section>
 
             {/* ── SECURITY ── */}
             <section id="security" className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-20 scroll-mt-20">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <ScrollStagger staggerDelay={0.09} className="grid grid-cols-1 md:grid-cols-3 gap-5">
                     {[
                         { icon: Lock, title: 'Role & Tenant Scoping', desc: 'Every API route validates authenticated user identity and ownership before returning or updating financial records.' },
                         { icon: Eye, title: 'Transparent Balances', desc: 'Both parties see principal, paid amounts, remaining balance, and repayment progress derived from persisted records.' },
@@ -562,8 +603,10 @@ export const Landing: React.FC = () => {
                     ].map((card) => {
                         const Icon = card.icon;
                         return (
-                            <div
+                            <ScrollStaggerItem
                                 key={card.title}
+                                direction="up"
+                                distance={24}
                                 className="p-6 rounded-2xl"
                                 style={{
                                     background: 'var(--ira-glass-bg)',
@@ -578,15 +621,18 @@ export const Landing: React.FC = () => {
                                 </div>
                                 <h3 className="text-base font-semibold mb-2 m-0" style={{ color: 'var(--ira-text-primary)' }}>{card.title}</h3>
                                 <p className="text-sm leading-relaxed m-0" style={{ color: 'var(--ira-text-secondary)' }}>{card.desc}</p>
-                            </div>
+                            </ScrollStaggerItem>
                         );
                     })}
-                </div>
+                </ScrollStagger>
             </section>
 
             {/* ── CTA ── */}
             <section className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 pb-20">
-                <div
+                <ScrollReveal
+                    direction="up"
+                    distance={24}
+                    scale={0.97}
                     className="rounded-3xl p-8 sm:p-12 text-center"
                     style={{
                         background: 'var(--ira-cta-bg)',
@@ -626,12 +672,14 @@ export const Landing: React.FC = () => {
                             Read Platform Guide
                         </button>
                     </div>
-                </div>
+                </ScrollReveal>
             </section>
 
             {/* ── FOOTER ── */}
             <footer className="relative z-10 px-5 sm:px-8 pb-12">
-                <div
+                <ScrollReveal
+                    direction="up"
+                    distance={18}
                     className="max-w-7xl mx-auto rounded-3xl p-8 sm:p-10"
                     style={{
                         background: 'var(--ira-glass-bg)',
@@ -669,7 +717,7 @@ export const Landing: React.FC = () => {
                         <span>© 2026 IRA. All rights reserved.</span>
                         <span>Secure · Transparent · Built for Financial Clarity</span>
                     </div>
-                </div>
+                </ScrollReveal>
             </footer>
 
             {/* Modals */}

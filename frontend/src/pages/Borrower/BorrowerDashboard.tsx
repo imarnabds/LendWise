@@ -11,6 +11,7 @@ import { StatCard } from '../../design-system/components/StatCard';
 import { StatusBadge } from '../../design-system/components/StatusBadge';
 import { SkeletonCards, EmptyState, ErrorState } from '../../design-system/components/StateViews';
 import { Button } from '../../components/Button';
+import { ScrollReveal, ScrollStagger, ScrollStaggerItem } from '../../components/ScrollReveal';
 import styles from './BorrowerDashboard.module.css';
 
 interface DashboardData {
@@ -127,6 +128,7 @@ export const BorrowerDashboard: React.FC = () => {
     return (
         <div className={styles.container}>
             {/* Welcome Command Banner */}
+            <ScrollReveal immediate direction="up" distance={16} duration={0.45}>
             <GlassPanel variant="mint" padding="lg" radius="xl" className={styles.welcomeBanner}>
                 <div className={styles.welcomeText}>
                     <span className={styles.rolePill}>
@@ -146,42 +148,52 @@ export const BorrowerDashboard: React.FC = () => {
                     </Button>
                 </div>
             </GlassPanel>
+            </ScrollReveal>
 
             {/* KPI Stats Grid */}
-            <div className={styles.statsGrid}>
-                <StatCard
-                    label={t('borrowerDashboard.totalLoanAmount')}
-                    value={formatCurrency(stats.totalAmountLent)}
-                    icon={<Wallet size={19} />}
-                    tone="teal"
-                    subtext={`${stats.activeLoans} active agreement${stats.activeLoans === 1 ? '' : 's'}`}
-                />
-                <StatCard
-                    label={t('borrowerDashboard.totalPaid')}
-                    value={formatCurrency(stats.totalPaid)}
-                    icon={<History size={19} />}
-                    tone="mint"
-                    featured
-                    subtext="Confirmed repayments recorded"
-                />
-                <StatCard
-                    label={t('borrowerDashboard.remainingBalance')}
-                    value={formatCurrency(stats.remainingBalance)}
-                    icon={<ArrowUpRight size={19} />}
-                    tone="coral"
-                    subtext="Outstanding principal & interest"
-                />
-                <StatCard
-                    label={t('borrowerDashboard.nextDueDate')}
-                    value={activeLoan ? `Day ${activeLoan.dueDate}` : '—'}
-                    icon={<Calendar size={19} />}
-                    tone="amber"
-                    subtext={`${t('borrowerDashboard.emi')}: ${activeLoan ? formatCurrency(activeLoan.emi) : '₹0'}`}
-                />
-            </div>
+            <ScrollStagger immediate staggerDelay={0.06} className={styles.statsGrid}>
+                <ScrollStaggerItem direction="up" distance={18} duration={0.45} style={{ display: 'flex', flexDirection: 'column' }}>
+                    <StatCard
+                        label={t('borrowerDashboard.totalLoanAmount')}
+                        value={formatCurrency(stats.totalAmountLent)}
+                        icon={<Wallet size={19} />}
+                        tone="teal"
+                        subtext={`${stats.activeLoans} active agreement${stats.activeLoans === 1 ? '' : 's'}`}
+                    />
+                </ScrollStaggerItem>
+                <ScrollStaggerItem direction="up" distance={18} duration={0.45} style={{ display: 'flex', flexDirection: 'column' }}>
+                    <StatCard
+                        label={t('borrowerDashboard.totalPaid')}
+                        value={formatCurrency(stats.totalPaid)}
+                        icon={<History size={19} />}
+                        tone="mint"
+                        featured
+                        subtext="Confirmed repayments recorded"
+                    />
+                </ScrollStaggerItem>
+                <ScrollStaggerItem direction="up" distance={18} duration={0.45} style={{ display: 'flex', flexDirection: 'column' }}>
+                    <StatCard
+                        label={t('borrowerDashboard.remainingBalance')}
+                        value={formatCurrency(stats.remainingBalance)}
+                        icon={<ArrowUpRight size={19} />}
+                        tone="coral"
+                        subtext="Outstanding principal & interest"
+                    />
+                </ScrollStaggerItem>
+                <ScrollStaggerItem direction="up" distance={18} duration={0.45} style={{ display: 'flex', flexDirection: 'column' }}>
+                    <StatCard
+                        label={t('borrowerDashboard.nextDueDate')}
+                        value={activeLoan ? `Day ${activeLoan.dueDate}` : '—'}
+                        icon={<Calendar size={19} />}
+                        tone="amber"
+                        subtext={`${t('borrowerDashboard.emi')}: ${activeLoan ? formatCurrency(activeLoan.emi) : '₹0'}`}
+                    />
+                </ScrollStaggerItem>
+            </ScrollStagger>
 
             {/* Active Loan Overview + Quick Navigation */}
             <div className={styles.mainGrid}>
+                <ScrollReveal direction="up" distance={22} duration={0.5} style={{ display: 'flex', flexDirection: 'column' }}>
                 <GlassPanel variant="default" padding="lg" radius="lg" className={styles.mainCard}>
                     <div className={styles.sectionHeader}>
                         <div>
@@ -273,7 +285,9 @@ export const BorrowerDashboard: React.FC = () => {
                         />
                     )}
                 </GlassPanel>
+                </ScrollReveal>
 
+                <ScrollReveal direction="up" distance={22} delay={0.08} duration={0.5} style={{ display: 'flex', flexDirection: 'column' }}>
                 <GlassPanel variant="elevated" padding="lg" radius="lg" className={styles.sidePanel}>
                     <h3 className={styles.sectionTitle}>Quick Access</h3>
                     <p className={styles.sectionSub} style={{ marginBottom: '1rem' }}>
@@ -312,6 +326,7 @@ export const BorrowerDashboard: React.FC = () => {
                         </button>
                     </div>
                 </GlassPanel>
+                </ScrollReveal>
             </div>
         </div>
     );

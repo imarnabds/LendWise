@@ -1,5 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { LoanProvider } from './context/LoanContext';
@@ -120,6 +121,7 @@ const App: React.FC = () => {
   }
 
   return (
+    <MotionConfig reducedMotion="user">
     <ErrorBoundary>
       <BrowserRouter>
       <ToastProvider>
@@ -186,6 +188,7 @@ const App: React.FC = () => {
       </ToastProvider>
     </BrowserRouter>
     </ErrorBoundary>
+    </MotionConfig>
   );
 };
 
