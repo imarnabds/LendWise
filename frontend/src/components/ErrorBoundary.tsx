@@ -78,7 +78,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <h1 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem' }}>
               Something went wrong
             </h1>
-            <p style={{ fontSize: '0.9rem', color: '#94a3b8', marginBottom: '1.5rem', lineHeight: 1.5 }}>
+            <p style={{ fontSize: '0.9rem', color: 'var(--ira-text-secondary)', marginBottom: '1.5rem', lineHeight: 1.5 }}>
               We encountered an unexpected error while rendering this screen. You can try recovering or reload the page.
             </p>
             {import.meta.env.DEV && this.state.errorMessage && (
@@ -88,7 +88,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                   fontSize: '0.75rem',
                   background: '#050808',
                   border: '1px solid rgba(239,68,68,0.3)',
-                  color: '#fca5a5',
+                  color: 'var(--ira-alert-error-fg)',
                   borderRadius: '8px',
                   padding: '0.75rem',
                   overflowX: 'auto',
@@ -105,9 +105,9 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 style={{
                   padding: '0.6rem 1.2rem',
                   borderRadius: '8px',
-                  border: '1px solid rgba(255,255,255,0.15)',
+                  border: '1px solid var(--ira-glass-border-strong)',
                   background: 'transparent',
-                  color: '#f8fafc',
+                  color: 'var(--ira-text-primary)',
                   fontWeight: 600,
                   cursor: 'pointer'
                 }}
@@ -121,8 +121,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                   padding: '0.6rem 1.2rem',
                   borderRadius: '8px',
                   border: 'none',
-                  background: 'linear-gradient(135deg, #42EAC0 0%, #2FE0B0 55%, #12BFA0 100%)',
-                  color: '#06211B',
+                  background: 'linear-gradient(135deg, var(--ira-mint-bright) 0%, var(--ira-mint) 55%, var(--ira-teal) 100%)',
+                  color: 'var(--ira-btn-primary-fg)',
                   fontWeight: 700,
                   cursor: 'pointer'
                 }}

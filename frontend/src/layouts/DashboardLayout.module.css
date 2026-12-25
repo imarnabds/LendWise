@@ -84,7 +84,7 @@
     z-index: 50;
     min-height: 66px;
     padding: 0.45rem 0.35rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
-    background: rgba(14, 17, 26, 0.88);
+    background: var(--ira-sidebar-bg);
     border-top: 1px solid var(--ira-glass-border-strong);
     backdrop-filter: blur(var(--ira-blur-lg));
     -webkit-backdrop-filter: blur(var(--ira-blur-lg));

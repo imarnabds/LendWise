@@ -512,7 +512,7 @@ export const BorrowerList: React.FC = () => {
             <div className={styles.modalRow}><strong>Monthly Interest</strong><span className="ira-tabular">{formatINR(selectedLoan.monthlyInterest)}</span></div>
 
             {interestStorageError && (
-              <div role="alert" style={{ padding: '0.7rem 0.85rem', borderRadius: '8px', background: 'rgba(239,68,68,0.14)', border: '1px solid rgba(239,68,68,0.45)', color: '#f87171', fontSize: '0.84rem', marginTop: '0.5rem' }}>
+              <div role="alert" style={{ padding: '0.7rem 0.85rem', borderRadius: '8px', background: 'var(--ira-alert-error-bg)', border: '1px solid var(--ira-alert-error-border)', color: 'var(--ira-alert-error-strong)', fontSize: '0.84rem', marginTop: '0.5rem' }}>
                 <strong>Durable Payment Protection Unavailable:</strong> {interestStorageError}
               </div>
             )}
@@ -523,9 +523,9 @@ export const BorrowerList: React.FC = () => {
                 style={{
                   padding: '0.7rem 0.85rem',
                   borderRadius: '8px',
-                  background: unresolvedInterestIntent.status === 'reconciliation_required' ? 'rgba(239,68,68,0.12)' : 'rgba(251,191,36,0.12)',
-                  border: `1px solid ${unresolvedInterestIntent.status === 'reconciliation_required' ? 'rgba(239,68,68,0.4)' : 'rgba(251,191,36,0.4)'}`,
-                  color: unresolvedInterestIntent.status === 'reconciliation_required' ? '#fca5a5' : '#fbbf24',
+                  background: unresolvedInterestIntent.status === 'reconciliation_required' ? 'var(--ira-alert-error-bg)' : 'var(--ira-alert-warn-bg)',
+                  border: `1px solid ${unresolvedInterestIntent.status === 'reconciliation_required' ? 'var(--ira-alert-error-border)' : 'var(--ira-alert-warn-border)'}`,
+                  color: unresolvedInterestIntent.status === 'reconciliation_required' ? 'var(--ira-alert-error-fg)' : 'var(--ira-alert-warn-fg)',
                   fontSize: '0.84rem',
                   marginTop: '0.5rem',
                   display: 'flex',
@@ -558,7 +558,7 @@ export const BorrowerList: React.FC = () => {
                     </Button>
                   )}
                 </div>
-                {reconcileMsg && <span style={{ color: '#fde68a' }}>{reconcileMsg}</span>}
+                {reconcileMsg && <span style={{ color: 'var(--ira-alert-warn-fg)' }}>{reconcileMsg}</span>}
               </div>
             )}
 

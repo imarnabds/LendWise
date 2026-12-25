@@ -93,7 +93,7 @@ export const ResetPassword: React.FC = () => {
                         className="inline-flex items-center justify-center w-full min-h-[46px] rounded-xl text-sm font-semibold no-underline"
                         style={{
                             background: 'linear-gradient(135deg, var(--ira-mint-bright), var(--ira-mint), var(--ira-teal))',
-                            color: '#06211B',
+                            color: 'var(--ira-btn-primary-fg)',
                             boxShadow: 'var(--ira-shadow-mint)'
                         }}
                     >
@@ -123,7 +123,7 @@ export const ResetPassword: React.FC = () => {
                         className="inline-flex items-center justify-center w-full min-h-[46px] rounded-xl text-sm font-semibold no-underline"
                         style={{
                             background: 'linear-gradient(135deg, var(--ira-mint-bright), var(--ira-mint), var(--ira-teal))',
-                            color: '#06211B',
+                            color: 'var(--ira-btn-primary-fg)',
                             boxShadow: 'var(--ira-shadow-mint)'
                         }}
                     >
@@ -237,12 +237,16 @@ export const ResetPassword: React.FC = () => {
                     className="w-full font-semibold rounded-xl min-h-[46px] flex items-center justify-center gap-2 border-0 cursor-pointer disabled:opacity-60"
                     style={{
                         background: 'linear-gradient(135deg, var(--ira-mint-bright), var(--ira-mint), var(--ira-teal))',
-                        color: '#06211B',
+                        color: 'var(--ira-btn-primary-fg)',
                         boxShadow: 'var(--ira-shadow-mint)'
                     }}
                 >
                     {isSubmitting ? (
-                        <div className="w-5 h-5 border-2 border-[#06211B] border-t-transparent rounded-full animate-spin" aria-label="Updating password" />
+                        <div
+                            className="w-5 h-5 border-2 rounded-full animate-spin"
+                            style={{ borderColor: 'var(--ira-btn-primary-fg)', borderTopColor: 'transparent' }}
+                            aria-label="Updating password"
+                        />
                     ) : (
                         <>
                             <ShieldCheck size={16} aria-hidden="true" />

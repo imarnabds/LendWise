@@ -179,7 +179,7 @@ export const ActivateAccount: React.FC = () => {
                         className="w-full min-h-[46px] rounded-xl font-semibold text-sm flex items-center justify-center gap-2 border-0 cursor-pointer disabled:opacity-60"
                         style={{
                             background: 'linear-gradient(135deg, var(--ira-mint-bright), var(--ira-mint), var(--ira-teal))',
-                            color: '#06211B',
+                            color: 'var(--ira-btn-primary-fg)',
                             boxShadow: 'var(--ira-shadow-mint)'
                         }}
                     >

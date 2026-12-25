@@ -213,13 +213,16 @@ export const LoginForm: React.FC = () => {
             className="w-full font-semibold rounded-xl min-h-[46px] flex items-center justify-center gap-2 transition-all disabled:opacity-60 disabled:cursor-not-allowed border-0 cursor-pointer"
             style={{
               background: 'linear-gradient(135deg, var(--ira-mint-bright) 0%, var(--ira-mint) 55%, var(--ira-teal) 100%)',
-              color: '#06211B',
+              color: 'var(--ira-btn-primary-fg)',
               boxShadow: 'var(--ira-shadow-mint)',
               fontSize: '0.92rem'
             }}
           >
             {isSubmitting ? (
-              <div className="w-5 h-5 border-2 border-[#06211B] border-t-transparent rounded-full animate-spin" />
+              <div
+                className="w-5 h-5 border-2 rounded-full animate-spin"
+                style={{ borderColor: 'var(--ira-btn-primary-fg)', borderTopColor: 'transparent' }}
+              />
             ) : (
               <>
                 <span>Sign In</span>

@@ -455,9 +455,9 @@ export const RecordPayment: React.FC = () => {
                             padding: '0.85rem 1rem',
                             marginBottom: '1rem',
                             borderRadius: '10px',
-                            background: 'rgba(239,68,68,0.14)',
-                            border: '1px solid rgba(239,68,68,0.45)',
-                            color: '#f87171',
+                            background: 'var(--ira-alert-error-bg)',
+                            border: '1px solid var(--ira-alert-error-border)',
+                            color: 'var(--ira-alert-error-strong)',
                             fontSize: '0.88rem'
                         }}
                     >
@@ -478,9 +478,9 @@ export const RecordPayment: React.FC = () => {
                             padding: '0.9rem 1rem',
                             marginBottom: '1rem',
                             borderRadius: '10px',
-                            background: isReconciliationRequired ? 'rgba(239,68,68,0.14)' : 'rgba(251,191,36,0.14)',
-                            border: `1px solid ${isReconciliationRequired ? 'rgba(239,68,68,0.45)' : 'rgba(251,191,36,0.45)'}`,
-                            color: isReconciliationRequired ? '#fca5a5' : '#fbbf24',
+                            background: isReconciliationRequired ? 'var(--ira-alert-error-bg)' : 'var(--ira-alert-warn-bg)',
+                            border: `1px solid ${isReconciliationRequired ? 'var(--ira-alert-error-border)' : 'var(--ira-alert-warn-border)'}`,
+                            color: isReconciliationRequired ? 'var(--ira-alert-error-fg)' : 'var(--ira-alert-warn-fg)',
                             fontSize: '0.88rem',
                             display: 'flex',
                             flexDirection: 'column',
@@ -530,7 +530,7 @@ export const RecordPayment: React.FC = () => {
                             )}
                         </div>
                         {reconcileSummary && (
-                            <span style={{ color: reconcileSummary.found ? '#86efac' : '#fde68a' }}>
+                            <span style={{ color: reconcileSummary.found ? 'var(--ira-alert-success-fg)' : 'var(--ira-alert-warn-fg)' }}>
                                 {reconcileSummary.message}
                             </span>
                         )}
@@ -544,9 +544,9 @@ export const RecordPayment: React.FC = () => {
                             padding: '0.85rem 1rem',
                             marginBottom: '1rem',
                             borderRadius: '10px',
-                            background: 'rgba(239,68,68,0.1)',
-                            border: '1px solid rgba(239,68,68,0.3)',
-                            color: '#f87171',
+                            background: 'var(--ira-alert-error-bg)',
+                            border: '1px solid var(--ira-alert-error-border)',
+                            color: 'var(--ira-alert-error-strong)',
                             fontSize: '0.88rem'
                         }}
                     >

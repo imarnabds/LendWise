@@ -70,7 +70,7 @@ export const HeroSection: React.FC = () => {
         style={{
           padding: '1.15rem 1.25rem',
           borderRadius: 'var(--ira-radius-lg)',
-          background: 'linear-gradient(145deg, rgba(47, 224, 176, 0.1), rgba(23, 27, 39, 0.85))',
+          background: 'var(--ira-card-hero-bg)',
           border: '1px solid var(--ira-glass-border-mint)',
           boxShadow: 'var(--ira-shadow-md)',
           maxWidth: '440px'

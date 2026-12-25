@@ -296,7 +296,7 @@ export const LendWiseAIBot: React.FC = () => {
                                     className="w-8 h-8 rounded-xl flex items-center justify-center border-0 shrink-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                                     style={{
                                         background: message.trim() && !loading ? 'var(--ira-mint)' : 'var(--ira-bg-surface)',
-                                        color: message.trim() && !loading ? '#06211B' : 'var(--ira-text-muted)'
+                                        color: message.trim() && !loading ? 'var(--ira-btn-primary-fg)' : 'var(--ira-text-muted)'
                                     }}
                                 >
                                     <Send size={14} />
@@ -337,7 +337,7 @@ export const LendWiseAIBot: React.FC = () => {
                         width: '54px',
                         height: '54px',
                         background: 'linear-gradient(135deg, var(--ira-mint-bright) 0%, var(--ira-mint) 55%, var(--ira-teal) 100%)',
-                        color: '#06211B',
+                        color: 'var(--ira-btn-primary-fg)',
                         border: '1px solid rgba(255, 255, 255, 0.25)',
                         boxShadow: 'var(--ira-shadow-mint), var(--ira-shadow-md)'
                     }}

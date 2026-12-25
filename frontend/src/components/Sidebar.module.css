@@ -8,15 +8,11 @@
   display: flex;
   flex-direction: column;
   background: var(--ira-glass-bg-solid-fallback);
-  background: rgba(14, 17, 26, 0.88);
+  background: var(--ira-sidebar-bg);
   border-right: 1px solid var(--ira-glass-border);
   backdrop-filter: blur(var(--ira-blur-md));
   -webkit-backdrop-filter: blur(var(--ira-blur-md));
   transition: width var(--ira-t-base) var(--ira-ease);
-}
-
-[data-theme='light'] .sidebar {
-  background: rgba(255, 255, 255, 0.92);
 }
 
 .collapsed {

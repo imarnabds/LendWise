@@ -331,7 +331,7 @@
 }
 
 .previewCard {
-    background: linear-gradient(155deg, rgba(47, 224, 176, 0.1) 0%, rgba(23, 27, 39, 0.86) 45%, rgba(243, 154, 125, 0.05) 100%);
+    background: var(--ira-card-emi-bg);
     backdrop-filter: blur(var(--ira-blur-lg));
     -webkit-backdrop-filter: blur(var(--ira-blur-lg));
     border: 1px solid var(--ira-glass-border-mint);
@@ -569,7 +569,7 @@
     width: 100%;
     min-height: 48px;
     background: linear-gradient(135deg, var(--ira-mint-bright) 0%, var(--ira-mint) 55%, var(--ira-teal) 100%);
-    color: #06211B;
+    color: var(--ira-btn-primary-fg);
     border: none;
     border-radius: var(--ira-radius-sm);
     font-size: 0.96rem;

@@ -77,9 +77,9 @@ export const UnresolvedPaymentsBanner: React.FC = () => {
         padding: '0.7rem 1.1rem',
         margin: '0.75rem 1.25rem 0',
         borderRadius: '10px',
-        background: hasConflict ? 'rgba(239, 68, 68, 0.14)' : 'rgba(251, 191, 36, 0.14)',
-        border: `1px solid ${hasConflict ? 'rgba(239, 68, 68, 0.45)' : 'rgba(251, 191, 36, 0.45)'}`,
-        color: hasConflict ? '#fca5a5' : '#fde68a',
+        background: hasConflict ? 'var(--ira-alert-error-bg)' : 'var(--ira-alert-warn-bg)',
+        border: `1px solid ${hasConflict ? 'var(--ira-alert-error-border)' : 'var(--ira-alert-warn-border)'}`,
+        color: hasConflict ? 'var(--ira-alert-error-fg)' : 'var(--ira-alert-warn-fg)',
         fontSize: '0.88rem',
       }}
     >
@@ -100,8 +100,8 @@ export const UnresolvedPaymentsBanner: React.FC = () => {
           display: 'inline-flex',
           alignItems: 'center',
           gap: '0.35rem',
-          background: hasConflict ? '#ef4444' : '#f59e0b',
-          color: '#090d0c',
+          background: hasConflict ? '#dc2626' : '#d97706',
+          color: '#ffffff',
           border: 'none',
           borderRadius: '8px',
           padding: '0.4rem 0.8rem',

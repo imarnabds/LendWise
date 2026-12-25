@@ -33,12 +33,12 @@
 }
 
 .input:hover:not(:disabled) {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--ira-input-hover-border);
 }
 
 .input:focus {
   border-color: var(--ira-mint);
-  box-shadow: 0 0 0 3px rgba(47, 224, 176, 0.16);
+  box-shadow: 0 0 0 3px var(--ira-input-focus-ring);
 }
 
 .input:disabled,

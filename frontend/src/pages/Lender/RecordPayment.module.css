@@ -125,7 +125,7 @@
 }
 
 .summaryBox {
-  background: linear-gradient(145deg, rgba(47, 224, 176, 0.08), rgba(23, 27, 39, 0.88));
+  background: var(--ira-card-summary-bg);
   border: 1px solid var(--ira-glass-border-mint);
   border-radius: var(--ira-radius-md);
   padding: 1.25rem;

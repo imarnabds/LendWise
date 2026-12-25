@@ -49,7 +49,7 @@ export const OfflinePage: React.FC = () => {
                         width: '180px',
                         height: '3px',
                         borderRadius: '999px',
-                        background: 'rgba(255, 255, 255, 0.08)',
+                        background: 'var(--ira-glass-bg-subtle)',
                         overflow: 'hidden'
                     }}
                 >

@@ -285,25 +285,26 @@ export const LenderDashboard: React.FC = () => {
                       <stop offset="100%" stopColor="#2FE0B0" stopOpacity={0.01} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.06)" />
-                  <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#818A9B', fontSize: 12 }} dy={8} />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--ira-chart-grid)" />
+                  <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: 'var(--ira-text-muted)', fontSize: 12 }} dy={8} />
                   <YAxis
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: '#818A9B', fontSize: 12 }}
+                    tick={{ fill: 'var(--ira-text-muted)', fontSize: 12 }}
                     width={58}
                     tickFormatter={(v: number) => (v >= 1000 ? `₹${(v / 1000).toFixed(0)}k` : `₹${v}`)}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#171B27',
-                      border: '1px solid rgba(255,255,255,0.12)',
+                      backgroundColor: 'var(--ira-chart-tooltip-bg)',
+                      border: '1px solid var(--ira-chart-tooltip-border)',
                       borderRadius: '12px',
-                      color: '#F5F6FA'
+                      color: 'var(--ira-chart-tooltip-fg)',
+                      boxShadow: 'var(--ira-shadow-md)'
                     }}
                     formatter={(val: unknown) => [formatINR(Number(val) || 0), 'Collected']}
                   />
-                  <Area type="monotone" dataKey="income" stroke="#2FE0B0" strokeWidth={2.5} fill="url(#iraIncomeGrad)" />
+                  <Area type="monotone" dataKey="income" stroke="var(--ira-mint)" strokeWidth={2.5} fill="url(#iraIncomeGrad)" />
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
@@ -337,10 +338,11 @@ export const LenderDashboard: React.FC = () => {
                     </Pie>
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#171B27',
-                        border: '1px solid rgba(255,255,255,0.12)',
+                        backgroundColor: 'var(--ira-chart-tooltip-bg)',
+                        border: '1px solid var(--ira-chart-tooltip-border)',
                         borderRadius: '12px',
-                        color: '#F5F6FA'
+                        color: 'var(--ira-chart-tooltip-fg)',
+                        boxShadow: 'var(--ira-shadow-md)'
                       }}
                     />
                   </PieChart>

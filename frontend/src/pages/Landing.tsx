@@ -42,7 +42,7 @@ export const Landing: React.FC = () => {
             <header
                 className="sticky top-0 z-50"
                 style={{
-                    background: 'rgba(11, 13, 19, 0.78)',
+                    background: 'var(--ira-header-bg)',
                     backdropFilter: 'blur(18px)',
                     WebkitBackdropFilter: 'blur(18px)',
                     borderBottom: '1px solid var(--ira-glass-border)'
@@ -59,10 +59,10 @@ export const Landing: React.FC = () => {
                     </button>
 
                     <div className="hidden lg:flex items-center gap-8 text-sm font-medium">
-                        <a href="#capabilities" className="hover:text-[#F5F6FA] transition-colors no-underline" style={{ color: 'var(--ira-text-secondary)' }}>Capabilities</a>
-                        <a href="#solutions" className="hover:text-[#F5F6FA] transition-colors no-underline" style={{ color: 'var(--ira-text-secondary)' }}>Lenders &amp; Borrowers</a>
-                        <a href="#workflow" className="hover:text-[#F5F6FA] transition-colors no-underline" style={{ color: 'var(--ira-text-secondary)' }}>Workflow</a>
-                        <a href="#security" className="hover:text-[#F5F6FA] transition-colors no-underline" style={{ color: 'var(--ira-text-secondary)' }}>Security</a>
+                        <a href="#capabilities" className="transition-colors no-underline" style={{ color: 'var(--ira-text-secondary)' }}>Capabilities</a>
+                        <a href="#solutions" className="transition-colors no-underline" style={{ color: 'var(--ira-text-secondary)' }}>Lenders &amp; Borrowers</a>
+                        <a href="#workflow" className="transition-colors no-underline" style={{ color: 'var(--ira-text-secondary)' }}>Workflow</a>
+                        <a href="#security" className="transition-colors no-underline" style={{ color: 'var(--ira-text-secondary)' }}>Security</a>
                     </div>
 
                     <div className="hidden sm:flex items-center gap-3">
@@ -73,7 +73,7 @@ export const Landing: React.FC = () => {
                                 className="px-5 min-h-[40px] rounded-xl text-sm font-semibold border-0 cursor-pointer inline-flex items-center gap-2"
                                 style={{
                                     background: 'linear-gradient(135deg, var(--ira-mint-bright), var(--ira-mint), var(--ira-teal))',
-                                    color: '#06211B',
+                                    color: 'var(--ira-btn-primary-fg)',
                                     boxShadow: 'var(--ira-shadow-mint)'
                                 }}
                             >
@@ -99,7 +99,7 @@ export const Landing: React.FC = () => {
                                     className="px-5 min-h-[40px] rounded-xl text-sm font-semibold border-0 cursor-pointer"
                                     style={{
                                         background: 'linear-gradient(135deg, var(--ira-mint-bright), var(--ira-mint), var(--ira-teal))',
-                                        color: '#06211B',
+                                        color: 'var(--ira-btn-primary-fg)',
                                         boxShadow: 'var(--ira-shadow-mint)'
                                     }}
                                 >
@@ -139,7 +139,7 @@ export const Landing: React.FC = () => {
                                     type="button"
                                     onClick={() => navigate('/dashboard')}
                                     className="flex-1 min-h-[42px] rounded-xl text-sm font-semibold border-0 cursor-pointer"
-                                    style={{ background: 'var(--ira-mint)', color: '#06211B' }}
+                                    style={{ background: 'var(--ira-mint)', color: 'var(--ira-btn-primary-fg)' }}
                                 >
                                     Open Dashboard
                                 </button>
@@ -161,7 +161,7 @@ export const Landing: React.FC = () => {
                                         type="button"
                                         onClick={() => navigate('/signup')}
                                         className="flex-1 min-h-[42px] rounded-xl text-sm font-semibold border-0 cursor-pointer"
-                                        style={{ background: 'var(--ira-mint)', color: '#06211B' }}
+                                        style={{ background: 'var(--ira-mint)', color: 'var(--ira-btn-primary-fg)' }}
                                     >
                                         Sign Up
                                     </button>
@@ -221,7 +221,7 @@ export const Landing: React.FC = () => {
                                 className="px-6 min-h-[48px] rounded-xl font-semibold text-sm border-0 cursor-pointer inline-flex items-center justify-center gap-2 transition-transform hover:-translate-y-0.5"
                                 style={{
                                     background: 'linear-gradient(135deg, var(--ira-mint-bright) 0%, var(--ira-mint) 55%, var(--ira-teal) 100%)',
-                                    color: '#06211B',
+                                    color: 'var(--ira-btn-primary-fg)',
                                     boxShadow: 'var(--ira-shadow-mint)'
                                 }}
                             >
@@ -259,7 +259,7 @@ export const Landing: React.FC = () => {
                         <div
                             className="rounded-[26px] p-5 sm:p-6 relative"
                             style={{
-                                background: 'linear-gradient(150deg, rgba(28, 33, 48, 0.86) 0%, rgba(17, 20, 29, 0.92) 100%)',
+                                background: 'var(--ira-card-preview-bg)',
                                 backdropFilter: 'blur(20px)',
                                 WebkitBackdropFilter: 'blur(20px)',
                                 border: '1px solid var(--ira-glass-border-strong)',
@@ -302,7 +302,7 @@ export const Landing: React.FC = () => {
                                 <div
                                     className="p-4 rounded-2xl"
                                     style={{
-                                        background: 'linear-gradient(135deg, rgba(243, 154, 125, 0.12), rgba(29, 34, 48, 0.6))',
+                                        background: 'var(--ira-card-coral-bg)',
                                         border: '1px solid var(--ira-glass-border-coral)'
                                     }}
                                 >
@@ -335,7 +335,7 @@ export const Landing: React.FC = () => {
                                                         ? 'linear-gradient(180deg, var(--ira-mint-bright), var(--ira-teal-deep))'
                                                         : i === 6
                                                         ? 'linear-gradient(180deg, var(--ira-coral), rgba(243, 154, 125, 0.35))'
-                                                        : 'rgba(255, 255, 255, 0.09)'
+                                                        : 'var(--ira-glass-bar-inactive)'
                                             }}
                                         />
                                     ))}
@@ -434,7 +434,7 @@ export const Landing: React.FC = () => {
                     <div
                         className="p-8 rounded-3xl flex flex-col"
                         style={{
-                            background: 'linear-gradient(155deg, rgba(47, 224, 176, 0.1) 0%, rgba(23, 27, 39, 0.85) 60%)',
+                            background: 'var(--ira-card-hero-bg)',
                             border: '1px solid var(--ira-glass-border-mint)',
                             boxShadow: 'var(--ira-shadow-md)'
                         }}
@@ -458,7 +458,7 @@ export const Landing: React.FC = () => {
                             className="mt-auto w-full min-h-[46px] px-5 rounded-xl font-semibold text-sm border-0 cursor-pointer flex items-center justify-between"
                             style={{
                                 background: 'linear-gradient(135deg, var(--ira-mint-bright), var(--ira-mint), var(--ira-teal))',
-                                color: '#06211B'
+                                color: 'var(--ira-btn-primary-fg)'
                             }}
                         >
                             <span>Start as Lender</span>
@@ -470,7 +470,7 @@ export const Landing: React.FC = () => {
                     <div
                         className="p-8 rounded-3xl flex flex-col"
                         style={{
-                            background: 'linear-gradient(155deg, rgba(243, 154, 125, 0.09) 0%, rgba(23, 27, 39, 0.85) 60%)',
+                            background: 'var(--ira-card-coral-bg)',
                             border: '1px solid var(--ira-glass-border-coral)',
                             boxShadow: 'var(--ira-shadow-md)'
                         }}
@@ -589,7 +589,7 @@ export const Landing: React.FC = () => {
                 <div
                     className="rounded-3xl p-8 sm:p-12 text-center"
                     style={{
-                        background: 'linear-gradient(135deg, rgba(47, 224, 176, 0.14) 0%, rgba(23, 27, 39, 0.88) 55%, rgba(243, 154, 125, 0.08) 100%)',
+                        background: 'var(--ira-cta-bg)',
                         border: '1px solid var(--ira-glass-border-mint)',
                         boxShadow: 'var(--ira-shadow-lg)'
                     }}
@@ -607,7 +607,7 @@ export const Landing: React.FC = () => {
                             className="px-7 min-h-[46px] rounded-xl font-semibold text-sm border-0 cursor-pointer inline-flex items-center justify-center gap-2"
                             style={{
                                 background: 'linear-gradient(135deg, var(--ira-mint-bright), var(--ira-mint), var(--ira-teal))',
-                                color: '#06211B',
+                                color: 'var(--ira-btn-primary-fg)',
                                 boxShadow: 'var(--ira-shadow-mint)'
                             }}
                         >
