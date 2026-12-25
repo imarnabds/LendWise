@@ -115,6 +115,18 @@ const readAllDurable = (storage: WebStorageAdapter): Record<string, StoredPaymen
     }
 };
 
+export const PAYMENT_INTENT_CHANGED_EVENT = 'ira-payment-intent-changed';
+
+const emitIntentChanged = (): void => {
+    try {
+        if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+            window.dispatchEvent(new CustomEvent(PAYMENT_INTENT_CHANGED_EVENT));
+        }
+    } catch {
+        // Non-fatal notification failure
+    }
+};
+
 const writeAllDurableWithReadBack = (
     storage: WebStorageAdapter,
     map: Record<string, StoredPaymentIntent>,
@@ -248,6 +260,7 @@ export const savePendingPaymentIntent = (
 
     all[compositeKey] = saved;
     writeAllDurableWithReadBack(storage, all, compositeKey, saved);
+    emitIntentChanged();
     return saved;
 };
 
@@ -274,6 +287,7 @@ export const updatePaymentIntentStatus = (
     };
     all[compositeKey] = updated;
     writeAllDurableWithReadBack(storage, all, compositeKey, updated);
+    emitIntentChanged();
     return updated;
 };
 
@@ -304,4 +318,5 @@ export const clearPendingPaymentIntent = (
     if (!existing || existing.ownerUserId !== cleanOwner) return;
     delete all[compositeKey];
     writeAllDurableWithReadBack(storage, all);
+    emitIntentChanged();
 };

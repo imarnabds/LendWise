@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { Sidebar } from '../components/Sidebar';
 import { Header } from '../components/Header';
+import { UnresolvedPaymentsBanner } from '../components/UnresolvedPaymentsBanner';
 import { useAuth } from '../context/AuthContext';
 import styles from './DashboardLayout.module.css';
 
@@ -117,6 +118,7 @@ export const DashboardLayout: React.FC = () => {
           role={role}
           onOpenMenu={() => setDrawerOpen(true)}
         />
+        <UnresolvedPaymentsBanner />
 
         <main className={`page-fade-in ${styles.pageArea}`}>
           <div className={styles.contentInner}>

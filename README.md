@@ -2,7 +2,7 @@
 
 **IRA** is a full-stack loan management and financial operations platform for lenders and borrowers, built with Node.js 24 LTS / Express 5, MongoDB 8.x replica sets, React 18 / TypeScript / Vite, and Expo / React Native.
 
-> **Release Status:** This is an isolated **pre-release candidate** prepared for owner review prior to any GitHub migration or hosted deployment. It targets a strict **$0/month pilot architecture** and must **not** be treated as production-grade infrastructure for real-money lending without completing the mitigations documented in [KNOWN_ISSUES.md](./KNOWN_ISSUES.md) and [DEPLOYMENT_FREE_TIER.md](./DEPLOYMENT_FREE_TIER.md).
+> **Release Status:** The fresh-history migration to **`https://github.com/imarnabds/LendWise`** is **complete** (root commit `93b04acdba50703a3e3dd75e9aab256b378a03c7`; P0 CI replica-set fix commit `ce76a87` green across all 3 jobs on [run 51753582650](https://github.com/imarnabds/LendWise/actions/runs/51753582650)). The app targets a strict **$0/month pilot architecture** and must **not** be treated as production-grade real-money infrastructure without completing the owner approvals documented in [KNOWN_ISSUES.md](./KNOWN_ISSUES.md) and [IRA_FINAL_HANDOFF/IRA_OWNER_ACTION_AND_APPROVAL_REGISTER.md](./IRA_FINAL_HANDOFF/IRA_OWNER_ACTION_AND_APPROVAL_REGISTER.md).
 
 ## Key Capabilities
 

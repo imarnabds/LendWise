@@ -1,38 +1,23 @@
-# Fresh-History Migration Plan — NOT EXECUTED
+# Fresh-History Migration Record — COMPLETED (2026-12-25)
 
-> **STOP:** No GitHub operations, force-pushes, branch resets, or history rewrites were performed. Execute these steps **only after explicit owner authorization**.
+> **Status:** **COMPLETED & VERIFIED.** The controlled fresh-history replacement of `https://github.com/imarnabds/LendWise` branch `main` was explicitly authorized by the owner and executed via guarded `--force-with-lease`.
 
-## Pre-Migration Requirements
+## Migration Summary
 
-1. Confirm your private external pre-migration backup (remote mirror, portable Git bundle, and full local workspace snapshot) is stored safely **outside** the repository and verified with SHA-256 checksums.
-2. Confirm all release items in `KNOWN_ISSUES.md` (including store identity / EAS project ID decisions and dependency upgrade planning) have been reviewed by the owner.
-3. Verify the downloaded release ZIP SHA-256 and confirm all entries use forward-slash (`/`) POSIX paths before extraction.
+| Field | Value |
+|---|---|
+| Repository | `https://github.com/imarnabds/LendWise` (public, default branch `main`) |
+| Pre-migration `main` SHA | `798fc1bb3a2d44e4839d2d3291b4eea4ee3157d6` (`chore: configure Vercel SPA routing`) |
+| Fresh IRA root commit SHA | `93b04acdba50703a3e3dd75e9aab256b378a03c7` (`feat: launch IRA loan management platform`, `0` parents) |
+| Review branch retained | `ira-fresh-history-review-20261225` |
+| P0 CI replica-set fix commit | `ce76a87a96399e4560ac3827b8fad9f214e07f68` (run `51753582650`: **all 3 jobs green**) |
+| Source ZIP SHA-256 | `f534f2e95a174d971dd6b1a44b90679be567cd465896a149be0333a1b476d518` |
+| Rollback backup | Private external `LendWise_Pre_IRA_20261222_140832/` (`remote-mirror.git` + `remote-history.bundle`) |
 
-## Planned Fresh-History Procedure (Requires Explicit Owner Approval)
+## Historical Rollback Procedure
 
-1. Extract the verified release ZIP into a **new empty directory** outside any existing Git working tree.
-2. Verify all extracted files match `SHA256SUMS.txt`.
-3. Initialize a fresh orphan history:
-   ```bash
-   git init -b main
-   git add -A
-   git status --short
-   git commit -m "feat: initial IRA release (fresh history replacing legacy LendWise)"
-   ```
-4. Confirm zero `.env` files, service-account JSON, private keys, or `node_modules` are staged.
-5. Add the remote (do **NOT** push yet):
-   ```bash
-   git remote add origin https://github.com/imarnabds/LendWise.git
-   ```
-6. **Only with explicit owner approval**, replace `main` using `--force-with-lease` anchored to the verified previous commit SHA:
-   ```bash
-   git push --force-with-lease=refs/heads/main:<verified-previous-main-sha> origin main
-   ```
-7. Confirm GitHub Actions CI passes (`.github/workflows/ci.yml`) and no private files exist on GitHub.
-
-## Rollback Plan
-
-Restore the exact previous `main` branch locally from your private verified `remote-history.bundle`:
 ```bash
 git clone <private-backup-dir>/remote-history.bundle restore-lendwise
 ```
+
+*(Note: Never delete the private external backup. Subsequent updates to `main` use normal forward commits — never force-push for routine follow-up work.)*

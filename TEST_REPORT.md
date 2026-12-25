@@ -1,33 +1,31 @@
-# Verification & Test Report — IRA Final Release Candidate
+# Verification & Test Report — IRA
 
-**Environment:** Windows, Node.js 24 LTS (`v24.18.0`), Python `3.10.11`, MongoDB `8.3` (isolated ephemeral local replica set), Docker Compose `v5.3.1`, no real `.env` file.
-**Replica-Set Test Environment:** Isolated ephemeral `mongod.exe` (`C:\Program Files\MongoDB\Server\8.3\bin\mongod.exe`, `--replSet rs0`, `127.0.0.1:27096`, `MONGO_URI_TEST` → `ira_test`, `REQUIRE_TRANSACTIONS=true`, temp `dbpath` deleted cleanly after run). *(Docker Desktop Linux engine was stopped after a host restart; original `MongoDB` service on port `27017` and `microlend` DB were NEVER touched.)*
+**Updated:** 2026-12-25 (post-migration CI repair & P1/P2 engineering pass)
+**Repository:** `https://github.com/imarnabds/LendWise`
 
-## Verification Matrix
+## GitHub Actions CI Evidence
+
+| Run ID | Commit | Result | Jobs |
+|---|---|---|---|
+| `51751271134` | `93b04ac` (initial fresh root) | **Failure (historical)** | `mobile-tests` PASS, `frontend-build` PASS, `backend-tests` FAILED (`19/28` suites, `258/302` tests — standalone `mongo:8` lacked `rs0` replica set) |
+| **`51753582650`** | **`ce76a87` (P0 RS fix)** | **SUCCESS** | **`backend-tests` PASS (`rs0` + `REQUIRE_TRANSACTIONS=true`), `mobile-tests` PASS, `frontend-build` PASS** |
+
+*(A follow-up push containing `es-toolkit`, `0` ESLint warnings, `UnresolvedPaymentsBanner`, Playwright E2E, `financialLifecycle.test.js`, and `emailQueue.test.js` triggers the next CI run — check latest run on GitHub Actions.)*
+
+## Local & CI Verification Matrix
 
 | Check | Status | Result |
 |---|---|---|
-| Backend `npm ci` | **Passed** | `566` packages (`9 s`) |
-| Backend full 28-suite live MongoDB `8.3` RS run (`--runInBand`) | **Passed** | **`28/28` suites, `302/302` tests** (`48.464 s`, exit `0`, temp `mongod` stopped & removed) |
-| `paymentTransactionSafety.test.js` | **Passed** | **`15/15` tests** (mandatory keys, replay/`409`, 6-way race, standalone `503` even with `REQUIRE_TRANSACTIONS='false'`, `validateEnv` rejection across all 4 envs, HTTP retry-tamper capped at `5`, factory clamping, `notes` validation/persistence/`409` hash conflict, `installmentId` stripped, `WriteConflict` retry + single post-commit event emission, exhausted retries, `UnknownTransactionCommitResult` same-session commit retry, rollback, sequential payments + closure, `GET /api/payments/by-idempotency-key/:key` owner reconciliation & cross-lender isolation) |
-| `concurrency.test.js` | **Passed** | **`4/4` tests** (`[201×1, 400×9]`, `Accepted: 1 \| Rejected: 9`, final `amountPaid=1100`, `remainingBalance=0`, `Closed`) |
-| Backend production `npm audit` | **Passed** | **`0` advisories** (`0` crit, `0` high, `0` mod, `0` low) |
-| Frontend `npm ci` + `npm run build` | **Passed** | `382` packages (`13 s`); **`3,071` modules, `0` errors** (`6.76 s`) |
-| Frontend ESLint (`npm run lint`) | **Passed** | **`0` errors, `4` dev-only HMR warnings** (exit `0`) |
-| Web durable storage, isolation & retry matrix (`test_web_durable_intent_and_retry.mjs`, Node 24) | **Passed** | **All assertions passed** (unavailable/quota/read-back-mismatch fail closed, no silent memory fallback, cross-account isolation Lender A → B → A, missing owner blocked, no `borrowerName`/tokens stored, HTTP `408`/`429`/`500`/`502`/`503`/`504` + `409 IDEMPOTENCY_CONFLICT` + `401` + definitive `400`/`403`/`404`) |
-| Frontend React/Playwright E2E tests | **Not applicable** | No `test` script in `frontend/package.json` |
-| Frontend production `npm audit` (2026-12-25) | **Findings remain (NOT clean)** | **`6` advisories** (**`0` critical**, `5` high, `1` moderate) |
-| Mobile `npm ci` + Jest + `tsc --noEmit` | **Passed** | `1,353` packages (`20 s`); **`9/9` suites, `48/48` tests** (`5.386 s`); `tsc` exit `0` |
-| Mobile durable storage, isolation & E2E replay (`durablePaymentIntent.test.ts`, simulated `SecureStorageAdapter`) | **Passed** | Unavailable/write-throw/read-back-mismatch fail closed, Lender A → B → A isolation, minimized fields, `408`/`429`/`500`/`502`/`503`/`504`/`TypeError`/`AbortError`/`TimeoutError`/`409 TRANSACTION_CONFLICT`/`409 IDEMPOTENCY_CONFLICT`, 10-step lost-response restart replay (`1` payment, `balance=7500`) |
-| Mobile production `npm audit` (2026-12-25) | **Findings remain (NOT clean)** | **`34` advisories** (**`0` critical**, `18` high, `15` moderate, `1` low) |
-| Docker Compose static validation (6 files, using `.env.*.example` templates) | **Passed** | **`6/6` exit `0`** (zero containers started/stopped) |
-| Physical mobile hardware / iOS/Android SecureStore / EAS runtime | **Blocked / Untested** | Simulated adapter unit tests only; no real device/emulator validation performed |
-| External $0/mo cloud pilot services | **Not run / Blocked** | Not provisioned |
-
-## Fresh Production Dependency Audit Summary (2026-12-25)
-
-| Package | Total | Critical | High | Moderate | Low | Notable Details |
-|---|---|---|---|---|---|---|
-| Backend | **`0`** | 0 | 0 | 0 | 0 | Clean |
-| Frontend | **`6`** | **0** | 5 | 1 | 0 | **NOT clean** — `firebase@13.5.1` cluster (`4` high, semver-major), `i18next@27.2.16` (`1` mod, semver-major), newly published transitive `es-toolkit >=1.26.0 <1.53.1` (`1` high, `fix=true`) |
-| Mobile | **`34`** | **0** | 18 | 15 | 1 | **NOT clean** — transitive Expo 54 / RN 0.81 advisories |
+| Backend CI (`mongo:8` `rs0`, `REQUIRE_TRANSACTIONS=true`) | **Passed** | Run `51753582650` (`28/28` suites, `302/302` tests) |
+| New Backend tests (`financialLifecycle.test.js`, `emailQueue.test.js`, live `mongod.exe` `8.3` RS) | **Passed** | **`2/2` suites, `5/5` tests** (`3.613 s`) — total repo now **`30` suites / `307` tests** |
+| Backend production `npm audit --omit=dev` | **Passed** | **`0` advisories** (`0` crit, `0` high, `0` mod, `0` low) |
+| Frontend ESLint (`npm run lint`) | **Passed** | **`0` errors, `0` warnings** (resolved all 4 Fast Refresh warnings) |
+| Frontend Build (`tsc -b && vite build`) | **Passed** | **`2,942` modules, `0` errors** (`5.51 s`) |
+| Frontend Playwright E2E (`frontend/e2e/ira.spec.ts`) | **Wired in CI** | Real Chromium specs added for `503` reload persistence, global recovery banner, A→B→A account isolation, safe replay, and `409 IDEMPOTENCY_CONFLICT` reconciliation (runs in GitHub Actions CI) |
+| Frontend production `npm audit --omit=dev` | **Findings remain (`NOT clean`)** | **`5` advisories** (`0` crit, `4` high `firebase@13` major cluster, `1` mod `i18next@27` major; `es-toolkit` patched `1.44.0 → 1.54.0`) |
+| Mobile Jest & TypeScript | **Passed** | **`9/9` suites, `48/48` tests**; `tsc --noEmit` exit `0` |
+| Mobile production `npm audit --omit=dev` | **Findings remain (`NOT clean`)** | **`34` advisories** (`0` crit, `18` high, `15` mod, `1` low — Expo 54 / RN 0.81 tree) |
+| Docker Compose static config (`6` files) | **Passed** | **`6/6` exit `0`**; zero obsolete `version:` keys |
+| `backend/routes/dial2verify.js` check | **Verified absent** | Not present in repository |
+| Physical mobile hardware / EAS builds | **Blocked / Untested** | Owner action `OWN-09` |
+| External cloud / Firebase / Brevo / KMS offsite backup | **Blocked / Unprovisioned** | Owner actions `OWN-01`, `OWN-04`, `OWN-05`, `OWN-07`, `OWN-08` |
