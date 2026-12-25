@@ -9,16 +9,6 @@ on:
 jobs:
   backend-tests:
     runs-on: ubuntu-latest
-    services:
-      mongodb:
-        image: mongo:8
-        ports:
-          - 27017:27017
-        options: >-
-          --health-cmd "mongosh --eval 'db.adminCommand(\"ping\")'"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
     defaults:
       run:
         working-directory: backend
@@ -29,12 +19,49 @@ jobs:
           node-version: '24'
           cache: npm
           cache-dependency-path: backend/package-lock.json
+      - name: Start isolated MongoDB 8 single-node replica set (rs0)
+        run: |
+          docker run -d --name ira-ci-mongo -p 127.0.0.1:27017:27017 mongo:8 --replSet rs0 --bind_ip_all
+          for i in $(seq 1 30); do
+            if docker exec ira-ci-mongo mongosh --quiet --eval "db.adminCommand('ping').ok" >/dev/null 2>&1; then
+              break
+            fi
+            sleep 1
+          done
+          docker exec ira-ci-mongo mongosh --quiet --eval "rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: '127.0.0.1:27017' }] })"
+          READY=0
+          for i in $(seq 1 30); do
+            STATUS=$(docker exec ira-ci-mongo mongosh --quiet --eval "const h = db.hello(); const s = rs.status(); print(h.isWritablePrimary + ':' + s.set);" 2>/dev/null || true)
+            echo "Replica set check ($i): $STATUS"
+            if [ "$STATUS" = "true:rs0" ]; then
+              READY=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$READY" != "1" ]; then
+            echo "Replica set rs0 failed to reach writable primary"
+            docker logs ira-ci-mongo || true
+            exit 1
+          fi
       - run: npm ci
-      - run: npx jest --runInBand --forceExit
+      - name: Capture backend production npm audit JSON
+        run: npm audit --omit=dev --json > ../backend-prod-audit.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-prod-audit
+          path: backend-prod-audit.json
+      - name: Run full backend test suite (transactions required)
+        run: npx jest --runInBand --forceExit
         env:
           NODE_ENV: test
+          REQUIRE_TRANSACTIONS: 'true'
           JWT_SECRET: ira-ci-disposable-test-jwt-secret-min-32-chars
-          MONGO_URI_TEST: mongodb://127.0.0.1:27017/ira_test
+          MONGO_URI_TEST: mongodb://127.0.0.1:27017/ira_test?replicaSet=rs0&directConnection=true
+      - name: Stop isolated MongoDB replica set
+        if: always()
+        run: docker rm -f ira-ci-mongo || true
 
   mobile-tests:
     runs-on: ubuntu-latest
@@ -49,7 +76,15 @@ jobs:
           cache: npm
           cache-dependency-path: mobile/package-lock.json
       - run: npm ci
-      - run: npx jest
+      - name: Capture mobile production npm audit JSON
+        run: npm audit --omit=dev --json > ../mobile-prod-audit.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-prod-audit
+          path: mobile-prod-audit.json
+      - run: npx jest --config jest.config.js
+      - run: npx tsc --noEmit
 
   frontend-build:
     runs-on: ubuntu-latest
@@ -64,4 +99,12 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      - name: Capture frontend production npm audit JSON
+        run: npm audit --omit=dev --json > ../frontend-prod-audit.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontend-prod-audit
+          path: frontend-prod-audit.json
+      - run: npm run lint
       - run: npm run build
